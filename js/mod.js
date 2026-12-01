@@ -12,11 +12,14 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.1",
-	name: "December 1st: Christmas magic",
+	num: "0.1.1",
+	name: "December 1st: Christmas magic hotfix",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>v0.1.1</h3><br>
+		- Fixed typo.<br>
+		- Fixed 'Stand at the window and look outside.' having no effect.<br>
 	<h3>v0.1</h3><br>
 		- Added Christmas cheer.<br>
 		- Added Christmas magic.`
