@@ -21,7 +21,7 @@ let changelog = `<h1>Changelog:</h1><br>
 		- Added Christmas cheer.<br>
 		- Added Christmas magic.`
 
-let winText = `Congratulations! You have reached the end and beaten this game, but for now...`
+let winText = `Congratulations! You have reached the goal for Day 1. Come back tommorow for Day 2!`
 
 // If you add new functions anywhere inside of a layer, and those functions have an effect when called, add them here.
 // (The ones here are examples, all official functions are already taken care of)
@@ -59,7 +59,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.points.gte(new Decimal("e28000000000000"))
+	return player.points.gte(2000)
 }
 
 

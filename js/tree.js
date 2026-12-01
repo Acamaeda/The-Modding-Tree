@@ -17,7 +17,12 @@ addNode("blank", {
 
 
 addLayer("tree-tab", {
-    tabFormat: [["tree", function() {return (layoutInfo.treeLayout ? layoutInfo.treeLayout : TREE_LAYERS)}]],
+    tabFormat: [
+        ["tree", function() {return (layoutInfo.treeLayout ? layoutInfo.treeLayout : TREE_LAYERS)}],
+        ["display-text", function() {
+            return "Day 1 Goal: 2000 Christmas cheer"
+        }],
+    ],
     previousTab: "",
     leftTab: true,
 })
