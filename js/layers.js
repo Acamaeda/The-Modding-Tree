@@ -99,7 +99,7 @@ addLayer("m", {
         31: {
             title: "Play some Christmas music.",
             description: "Square the effect of Message a loved one.",
-            cost: new Decimal(777),
+            cost: new Decimal(567),
             unlocked() {
                 return hasUpgrade('m',23)
             },
