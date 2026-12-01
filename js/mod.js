@@ -1,7 +1,7 @@
 let modInfo = {
 	name: "The Christmas Tree",
-	author: "nobody",
-	pointsName: "points",
+	author: "theothertallguy",
+	pointsName: "Christmas cheer",
 	modFiles: ["layers.js", "tree.js"],
 
 	discordName: "",
@@ -12,14 +12,14 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.0",
-	name: "Literally nothing",
+	num: "0.1",
+	name: "December 1st: Christmas magic",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
-	<h3>v0.0</h3><br>
-		- Added things.<br>
-		- Added stuff.`
+	<h3>v0.1</h3><br>
+		- Added Christmas cheer.<br>
+		- Added Christmas magic.`
 
 let winText = `Congratulations! You have reached the end and beaten this game, but for now...`
 
@@ -41,7 +41,11 @@ function getPointGen() {
 	if(!canGenPoints())
 		return new Decimal(0)
 
-	let gain = new Decimal(1)
+	let gain = new Decimal(0)
+	if (hasUpgrade('m',11)) gain = new Decimal(1)
+	if (hasUpgrade('m',12)) gain = gain.times(2)
+	if (hasUpgrade('m',13)) gain = gain.times(upgradeEffect('m',13))
+	if (hasUpgrade('m',22)) gain = gain.times(upgradeEffect('m',22))
 	return gain
 }
 
@@ -55,7 +59,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.points.gte(new Decimal("e280000000"))
+	return player.points.gte(new Decimal("e28000000000000"))
 }
 
 
