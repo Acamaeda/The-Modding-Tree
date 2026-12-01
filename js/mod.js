@@ -46,7 +46,7 @@ function getPointGen() {
 	if (hasUpgrade('m',12)) gain = gain.times(2)
 	if (hasUpgrade('m',13)) gain = gain.times(upgradeEffect('m',13))
 	if (hasUpgrade('m',22)) gain = gain.times(upgradeEffect('m',22))
-	if (player.t.unlocked) gain = gain.times(tmp.t.effect)
+	if (hasUpgrade('m',33)) gain = gain.times(upgradeEffect('m',33))
 	return gain
 }
 
@@ -60,7 +60,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.points.gte(2000)
+	return player.points.gte(new Decimal("1e9"))
 }
 
 
