@@ -19,6 +19,7 @@ addLayer("m", {
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new Decimal(1)
         if (hasUpgrade('m',21)) mult = mult.times(upgradeEffect('m',21))
+        if (hasUpgrade('m',23)) mult = mult.times(upgradeEffect('m',23))
         return mult
     },
     gainExp() { // Calculate the exponent on main currency from bonuses
@@ -86,10 +87,10 @@ addLayer("m", {
         },
         23: {
             title: "Stand at the window and look outside.",
-            description: "Christmas cheer bosts Christmas magic gain.",
+            description: "Christmas cheer boosts Christmas magic gain.",
             cost: new Decimal(166),
             effect() {
-                return player.points.add(1).pow(0.2)
+                return player.points.add(1).pow(0.1)
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id))+"x" },
             unlocked() {
