@@ -20,7 +20,6 @@ let changelog = `<h1>Changelog:</h1><br>
 	<h3>v0.2</h3><br>
 		- Added trees.<br>
 		- Slightly buffed the effect of 'Stand at the window and look outside.'.<br>
-		- Added some lore.<br>
 	<h3>v0.1.1</h3><br>
 		- Fixed typo.<br>
 		- Fixed 'Stand at the window and look outside.' having no effect.<br>
