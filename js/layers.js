@@ -107,7 +107,7 @@ addLayer("m", {
         },
         23: {
             title: "Stand at the window and look outside.",
-            description: "Christmas cheer bosts Christmas magic gain.",
+            description: "Christmas cheer boosts Christmas magic gain.",
             cost: new Decimal(166),
             effect() {
                 return player.points.add(1).pow(0.1)
