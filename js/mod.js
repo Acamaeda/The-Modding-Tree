@@ -12,16 +12,23 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.1",
-	name: "December 1st: Christmas magic",
+	num: "0.2",
+	name: "December 2nd: Trees",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>v0.2</h3><br>
+		- Added trees.<br>
+		- Slightly buffed the effect of 'Stand at the window and look outside.'.<br>
+		- Added some lore.<br>
+	<h3>v0.1.1</h3><br>
+		- Fixed typo.<br>
+		- Fixed 'Stand at the window and look outside.' having no effect.<br>
 	<h3>v0.1</h3><br>
 		- Added Christmas cheer.<br>
 		- Added Christmas magic.`
 
-let winText = `Congratulations! You have reached the goal for Day 1. Come back tommorow for Day 2!`
+let winText = `Congratulations! You have reached the goal for Day 2. Come back tommorow for Day 3!`
 
 // If you add new functions anywhere inside of a layer, and those functions have an effect when called, add them here.
 // (The ones here are examples, all official functions are already taken care of)
@@ -47,6 +54,9 @@ function getPointGen() {
 	if (hasUpgrade('m',13)) gain = gain.times(upgradeEffect('m',13))
 	if (hasUpgrade('m',22)) gain = gain.times(upgradeEffect('m',22))
 	if (hasUpgrade('m',33)) gain = gain.times(upgradeEffect('m',33))
+	gain = gain.mul(buyableEffect('t',11))
+	gain = gain.mul(buyableEffect('t',12))
+	
 	return gain
 }
 
@@ -60,7 +70,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.points.gte(new Decimal("1e9"))
+	return player.points.gte(new Decimal("2e20"))
 }
 
 
@@ -80,4 +90,7 @@ function maxTickLength() {
 // Use this if you need to undo inflation from an older version. If the version is older than the version that fixed the issue,
 // you can cap their current resources with this.
 function fixOldSave(oldVersion){
+	player.keepGoing = false
+	player.time = Date.now()
+	player.offTime = undefined
 }
