@@ -12,15 +12,16 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.2",
-	name: "December 2nd: Trees",
+	num: "0.3",
+	name: "December 3rd: Snowflakes",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>v0.3</h3><br>
+		- Added snowflakes.<br>
 	<h3>v0.2</h3><br>
 		- Added trees.<br>
 		- Slightly buffed the effect of 'Stand at the window and look outside.'.<br>
-		- Added some lore.<br>
 	<h3>v0.1.1</h3><br>
 		- Fixed typo.<br>
 		- Fixed 'Stand at the window and look outside.' having no effect.<br>
@@ -70,7 +71,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.points.gte(new Decimal("2e20"))
+	return player.points.gte(new Decimal("2e200000000000"))
 }
 
 
