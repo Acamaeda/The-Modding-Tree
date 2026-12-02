@@ -178,6 +178,9 @@ addLayer("t", {
     gainExp() { // Calculate the exponent on main currency from bonuses
         return new Decimal(1)
     },
+    shouldNotify() {
+        return canBuyBuyable('t',11) || canBuyBuyable('t',12)
+    },
     tabFormat: ["main-display",
 			"prestige-button",
 			"blank",
