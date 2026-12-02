@@ -19,6 +19,7 @@ let VERSION = {
 let changelog = `<h1>Changelog:</h1><br>
 	<h3>v0.2.1</h3><br>
 		- Fixed Buy max trees not working.<br>
+		- Fixed typos in sapling plot effect descriptions.<br>
 	<h3>v0.2</h3><br>
 		- Added trees.<br>
 		- Added date tracker on 'Check the calendar.'.<br>
