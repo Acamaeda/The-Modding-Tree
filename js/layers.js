@@ -189,6 +189,7 @@ addLayer("t", {
     shouldNotify() {
         return canBuyBuyable('t',11) || canBuyBuyable('t',12)
     },
+	canBuyMax() { return hasMilestone('t',3) },
     tabFormat: ["main-display",
 			"prestige-button",
 			"blank",
