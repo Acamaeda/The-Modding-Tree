@@ -245,7 +245,7 @@ addLayer("t", {
             display() {
                 let data = tmp[this.layer].buyables[this.id]
                 let txt = ""
-                txt = txt + "\nPlant some pinecones willy-nilly to try and grow some more. Boost Christmas cheer by 1.8x.\n\n"
+                txt = txt + "\nPlant some pinecones willy-nilly to try and grow some more. Boost Christmas cheer by 1.7x.\n\n"
                 txt = txt + formatWhole(getBuyableAmount(this.layer, this.id)) + " saplings\n"
                 txt = txt + "Boosts Christmas cheer gain by " + format(data.effect) + "x\n"
                 txt = txt + "Requires " + format(data.cost) + " pinecones"
@@ -267,7 +267,7 @@ addLayer("t", {
             display() {
                 let data = tmp[this.layer].buyables[this.id]
                 let txt = ""
-                txt = txt + "\nSurely nobody will mind. Best keep this to yourself though. Boosts Christmas cheer by 1.6x\n\n"
+                txt = txt + "\nSurely nobody will mind. Best keep this to yourself though. Boosts Christmas cheer by 1.5x\n\n"
                 txt = txt + formatWhole(getBuyableAmount(this.layer, this.id)) + " saplings\n"
                 txt = txt + "Boosts Christmas cheer gain by " + format(data.effect) + "x\n"
                 txt = txt + "Requires " + format(data.cost) + " pinecones"
