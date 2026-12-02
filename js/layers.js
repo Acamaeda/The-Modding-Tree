@@ -46,6 +46,14 @@ addLayer("m", {
         11: {
             title: "Check the calendar.",
             description: "Generate 1 Christmas cheer per layer unlocked.",
+            effect() {
+                if (player['t'].unlocked) return new Decimal(2)
+                return new Decimal(1)
+            },
+            effectDisplay() { 
+                if (player['t'].unlocked) return "Dec " + format(upgradeEffect(this.layer, this.id),0)+"nd"
+                return "Dec " + format(upgradeEffect(this.layer, this.id),0)+"st"
+            },
             cost: new Decimal(1),
         },
         12: {
@@ -99,10 +107,10 @@ addLayer("m", {
         },
         23: {
             title: "Stand at the window and look outside.",
-            description: "Christmas cheer bosts Christmas magic gain.",
+            description: "Christmas cheer boosts Christmas magic gain.",
             cost: new Decimal(166),
             effect() {
-                return player.points.add(1).pow(0.125)
+                return player.points.add(1).pow(0.1)
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id))+"x" },
             unlocked() {
@@ -178,6 +186,9 @@ addLayer("t", {
     gainExp() { // Calculate the exponent on main currency from bonuses
         return new Decimal(1)
     },
+    shouldNotify() {
+        return canBuyBuyable('t',11) || canBuyBuyable('t',12)
+    },
     tabFormat: ["main-display",
 			"prestige-button",
 			"blank",
@@ -229,7 +240,7 @@ addLayer("t", {
     buyables: {
         11: {
             title: "Plant new trees in your backyard",
-            cost(x) { return new Decimal(8).pow(x) },
+            cost(x) { return new Decimal(9).pow(x) },
             display() {
                 let data = tmp[this.layer].buyables[this.id]
                 let txt = ""
@@ -240,7 +251,7 @@ addLayer("t", {
                 return txt
             },
             effect(x) {
-                return new Decimal(1.8).pow(x)
+                return new Decimal(1.7).pow(x)
             },
             canAfford() { return player[this.layer].pinecones.gte(this.cost()) },
             buy() {
@@ -250,7 +261,7 @@ addLayer("t", {
         },
         12: {
             title: "Start seeding in an abandoned field",
-            cost(x) { return new Decimal(6).pow(x) },
+            cost(x) { return new Decimal(7).pow(x) },
             unlocked() { return hasMilestone('t',1)},
             display() {
                 let data = tmp[this.layer].buyables[this.id]
@@ -262,7 +273,7 @@ addLayer("t", {
                 return txt
             },
             effect(x) {
-                return new Decimal(1.6).pow(x)
+                return new Decimal(1.5).pow(x)
             },
             canAfford() { return player[this.layer].pinecones.gte(this.cost()) },
             buy() {
