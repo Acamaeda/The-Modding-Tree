@@ -19,7 +19,7 @@ let VERSION = {
 let changelog = `<h1>Changelog:</h1><br>
 	<h3>v0.2</h3><br>
 		- Added trees.<br>
-		- Slightly buffed the effect of 'Stand at the window and look outside.'.<br>
+		- Added date tracker on 'Check the calendar.'.<br>
 	<h3>v0.1.1</h3><br>
 		- Fixed typo.<br>
 		- Fixed 'Stand at the window and look outside.' having no effect.<br>
@@ -48,7 +48,7 @@ function getPointGen() {
 		return new Decimal(0)
 
 	let gain = new Decimal(0)
-	if (hasUpgrade('m',11)) gain = new Decimal(1)
+	if (hasUpgrade('m',11)) gain = upgradeEffect('m',11)
 	if (hasUpgrade('m',12)) gain = gain.times(2)
 	if (hasUpgrade('m',13)) gain = gain.times(upgradeEffect('m',13))
 	if (hasUpgrade('m',22)) gain = gain.times(upgradeEffect('m',22))
