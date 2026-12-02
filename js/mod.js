@@ -12,11 +12,13 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.2",
+	num: "0.2.1",
 	name: "December 2nd: Trees",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>v0.2.1</h3><br>
+		- Fixed Buy max trees not working.<br>
 	<h3>v0.2</h3><br>
 		- Added trees.<br>
 		- Added date tracker on 'Check the calendar.'.<br>
