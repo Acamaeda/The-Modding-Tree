@@ -19,6 +19,8 @@ let VERSION = {
 let changelog = `<h1>Changelog:</h1><br>
 	<h3>v0.3</h3><br>
 		- Added snowflakes.<br>
+	<h3>v0.2.1</h3><br>
+		- Fixed Buy max trees not working.<br>
 	<h3>v0.2</h3><br>
 		- Added trees.<br>
 		- Added date tracker on 'Check the calendar.'.<br>
@@ -29,7 +31,7 @@ let changelog = `<h1>Changelog:</h1><br>
 		- Added Christmas cheer.<br>
 		- Added Christmas magic.`
 
-let winText = `Congratulations! You have reached the goal for Day 2. Come back tommorow for Day 3!`
+let winText = `Congratulations! You have reached the goal for Day 3. Come back tommorow for Day 4!`
 
 // If you add new functions anywhere inside of a layer, and those functions have an effect when called, add them here.
 // (The ones here are examples, all official functions are already taken care of)
@@ -57,6 +59,7 @@ function getPointGen() {
 	if (hasUpgrade('m',33)) gain = gain.times(upgradeEffect('m',33))
 	gain = gain.mul(buyableEffect('t',11))
 	gain = gain.mul(buyableEffect('t',12))
+	gain = gain.mul(tmp.s.effect)
 	
 	return gain
 }
@@ -71,7 +74,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.points.gte(new Decimal("2e200000000000"))
+	return player.points.gte(new Decimal("3e55"))
 }
 
 
