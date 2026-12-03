@@ -176,7 +176,9 @@ addLayer("t", {
     base: 10,
     exponent: 1.2, // Prestige currency exponent
     effect() {
-        return player[this.layer].points.pow(2)
+        pineBonus = new Decimal(1)
+        if (hasUpgrade('s',21)) pineBonus = pineBonus.times(upgradeEffect('s', 21))
+        return player[this.layer].points.pow(2).times(pineBonus)
     },
     effectDescription() {
         return "which are generating " + format(tmp.t.effect) + " pinecones per second"
@@ -184,7 +186,7 @@ addLayer("t", {
     update(diff) {
         pineBonus = new Decimal(1)
         if (hasUpgrade('s',21)) pineBonus = pineBonus.times(upgradeEffect('s', 21))
-		if (player[this.layer].points.gte(new Decimal(1))) player[this.layer].pinecones = player[this.layer].pinecones.add(tmp.t.effect.times(pineBonus).times(diff));
+		if (player[this.layer].points.gte(new Decimal(1))) player[this.layer].pinecones = player[this.layer].pinecones.add(tmp.t.effect.times(diff));
 	},
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new Decimal(1)
