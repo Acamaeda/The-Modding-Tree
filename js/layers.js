@@ -501,6 +501,7 @@ addLayer("s", {
 			function() {
                 snowBase = player.s.snowdrift
                 if (hasUpgrade('s',22)) snowBase = player.s.snowdrift.add(upgradeEffect(this.layer,22))
+                if (hasUpgrade('s',21)) snowBase = snowBase.times(upgradeEffect(this.layer,21))
                 return 'A snowdrift starts forming at ' + format(snowBase) + ' snowflakes.'
             },
 				{}],
@@ -508,8 +509,9 @@ addLayer("s", {
 			function() {
                 snowBase = player.s.snowdrift
                 if (hasUpgrade('s',22)) snowBase = player.s.snowdrift.add(upgradeEffect(this.layer,22))
+                if (hasUpgrade('s',21)) snowBase = snowBase.times(upgradeEffect(this.layer,21))
                 exSnownent = SNOWDRIFT_EFFECT
-                if (hasUpgrade('s',23)) exSnownent = exSnownent.add(upgradeEffect(this.layer,23))
+                if (hasUpgrade('s',33)) exSnownent = exSnownent.add(upgradeEffect(this.layer,33))
                 return 'Snowflakes above ' + format(snowBase) + ' have their bonus raised to the power of ' + format(exSnownent)
             },
 				{}],
@@ -1028,6 +1030,7 @@ addLayer("y", {
                 return txt
             },
             effect() {
+                if (player.t.points.lte(0)) return new Decimal(1)
                 return player.t.points.log(10).add(1)
             },
             canAfford() {
