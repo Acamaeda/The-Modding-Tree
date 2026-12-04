@@ -895,6 +895,10 @@ addLayer("y", {
             content: [
                 ["infobox","lore"],
                 "main-display",
+                ["display-text",
+                    function() {return 'Yule Logs beyond your current fireplace count have no effect.'},
+                        {}],
+                "blank",
                 "prestige-button",
                 "blank",
                 "milestones",
@@ -904,6 +908,10 @@ addLayer("y", {
             content: [
                 ["infobox","lore"],
                 "main-display",
+                ["display-text",
+                    function() {return 'Yule Logs beyond your current fireplace count have no effect.'},
+                        {}],
+                "blank",
                 "prestige-button",
                 "blank",
                 ["display-text",

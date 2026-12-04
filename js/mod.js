@@ -19,6 +19,7 @@ let VERSION = {
 let changelog = `<h1>Changelog:</h1><br>
 	<h3>v0.2.1</h3><br>
 		- Fixed outer snowflake upgrade unlock requirement.<br>
+		- Added Yule Log warning.<br>
 	<h3>v0.4</h3><br>
 		- Added yule logs.<br>
 		- Added Fireplaces and Hearth Flames.<br>
