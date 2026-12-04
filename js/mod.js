@@ -12,11 +12,17 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.3",
-	name: "December 3rd: Snowflakes",
+	num: "0.4",
+	name: "December 4th: Yule Logs",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>v0.4</h3><br>
+		- Added yule logs.<br>
+		- Added Fireplaces and Hearth Flames.<br>
+		- Snowflakes no longer give a bonus when you have zero of them.<br>
+		- Added lore to each layer.<br>
+		- Added snowstorms to snowflakes.<br>
 	<h3>v0.3</h3><br>
 		- Added snowflakes.<br>
 	<h3>v0.2.1</h3><br>
@@ -31,7 +37,7 @@ let changelog = `<h1>Changelog:</h1><br>
 		- Added Christmas cheer.<br>
 		- Added Christmas magic.`
 
-let winText = `Congratulations! You have reached the goal for Day 3. Come back tommorow for Day 4!`
+let winText = `Congratulations! You have reached the goal for Day 4. Come back tommorow for Day 5!`
 
 // If you add new functions anywhere inside of a layer, and those functions have an effect when called, add them here.
 // (The ones here are examples, all official functions are already taken care of)
@@ -55,6 +61,8 @@ function getPointGen() {
 	if (hasUpgrade('m',11)) gain = upgradeEffect('m',11)
 	if (hasUpgrade('m',12)) gain = gain.times(2)
 	if (hasUpgrade('m',13)) gain = gain.times(upgradeEffect('m',13))
+	if (hasUpgrade('m',14)) gain = gain.times(upgradeEffect('m',14))
+	if (hasUpgrade('m',24)) gain = gain.times(upgradeEffect('m',24))
 	if (hasUpgrade('m',22)) gain = gain.times(upgradeEffect('m',22))
 	if (hasUpgrade('m',33)) gain = gain.times(upgradeEffect('m',33))
 	gain = gain.mul(buyableEffect('t',11))
@@ -74,7 +82,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.points.gte(new Decimal("3e55"))
+	return player.points.gte(new Decimal("4e175"))
 }
 
 
@@ -97,4 +105,18 @@ function fixOldSave(oldVersion){
 	player.keepGoing = false
 	player.time = Date.now()
 	player.offTime = undefined
+    if (String(oldVersion) === "0.3") {
+        const upgradeIdMap = {
+            11: 22,
+            12: 23,
+            21: 31,
+            23: 33,
+            31: 42,
+            32: 43,
+        }
+
+        player.s.upgrades = player.s.upgrades.map(
+            id => upgradeIdMap[id] ?? id
+        )
+    }
 }
