@@ -743,7 +743,7 @@ addLayer("s", {
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id))+"x" },
             unlocked() {
-                return hasMilestone('s',2)
+                return hasMilestone('s',2) && getBuyableAmount('y', 23).gte(1)
             },
             canAfford() { return hasUpgrade('s',22) || hasUpgrade('s',23) },
         },
@@ -761,7 +761,7 @@ addLayer("s", {
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id))+"x" },
             unlocked() {
-                return hasMilestone('s',2)
+                return hasMilestone('s',2) && getBuyableAmount('y', 23).gte(1)
             },
             canAfford() { return hasUpgrade('s',22) || hasUpgrade('s',31) },
         },
@@ -781,7 +781,7 @@ addLayer("s", {
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id))+"x" },
             unlocked() {
-                return hasMilestone('s',2)
+                return hasMilestone('s',2) && getBuyableAmount('y', 23).gte(1)
             },
             canAfford() { return hasUpgrade('s',23) || hasUpgrade('s',33) },
         },
@@ -799,7 +799,7 @@ addLayer("s", {
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id))+"x" },
             unlocked() {
-                return hasMilestone('s',2)
+                return hasMilestone('s',2) && getBuyableAmount('y', 23).gte(1)
             },
             canAfford() { return hasUpgrade('s',31) || hasUpgrade('s',42) },
         },
@@ -819,7 +819,7 @@ addLayer("s", {
             },
             effectDisplay() { return "^"+format(upgradeEffect(this.layer, this.id)) },
             unlocked() {
-                return hasMilestone('s',2)
+                return hasMilestone('s',2) && getBuyableAmount('y', 23).gte(1)
             },
             canAfford() { return hasUpgrade('s',33) || hasUpgrade('s',43) },
         },
@@ -837,7 +837,7 @@ addLayer("s", {
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id))+" less" },
             unlocked() {
-                return hasMilestone('s',2)
+                return hasMilestone('s',2) && getBuyableAmount('y', 23).gte(1)
             },
             canAfford() { return hasUpgrade('s',42) || hasUpgrade('s',43) },
         },
