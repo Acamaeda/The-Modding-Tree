@@ -564,7 +564,7 @@ addLayer("s", {
             !hasUpgrade('s', id) && tmp.s.upgrades[id].unlocked && canAffordUpgrade('s', id)
         )
     },
-    layerShown(){return true},
+    layerShown(){return player.t.unlocked},
     infoboxes: {
         lore: {
             title: "Dreaming Of A White Christmas",
@@ -759,7 +759,7 @@ addLayer("s", {
                 player.s.snowflakesSpent = player.s.snowflakesSpent.plus(tmp.s.upgrades[this.id].cost)
             },
             effect() {
-                return player.t.pinecones.log(10)
+                return player.t.pinecones.add(1).log(10)
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id))+"x" },
             unlocked() {
@@ -781,7 +781,7 @@ addLayer("s", {
                 base = new Decimal(0.007)
                 return base.times(ups)
             },
-            effectDisplay() { return format(upgradeEffect(this.layer, this.id))+"x" },
+            effectDisplay() { return "+"+format(upgradeEffect(this.layer, this.id)) },
             unlocked() {
                 return hasMilestone('s',2) && getBuyableAmount('y', 23).gte(1)
             },
@@ -1031,7 +1031,7 @@ addLayer("y", {
             },
             effect() {
                 if (player.t.points.lte(0)) return new Decimal(1)
-                return player.t.points.log(10).add(1)
+                return player.t.points.add(1).log(10).add(1)
             },
             canAfford() {
                 return player[this.layer].hearthFlames.gte(this.cost()) &&
@@ -1078,6 +1078,6 @@ addLayer("y", {
             },
         },
     },
-    layerShown(){return player.t.unlocked},
+    layerShown(){return player.s.unlocked},
 })
 
