@@ -297,7 +297,7 @@ addLayer("t", {
     shouldNotify() {
         return canBuyBuyable('t',11) || canBuyBuyable('t',12)
     },
-	canBuyMax() { return hasMilestone('t',3) },
+	canBuyMax() { return hasMilestone('t',3) || hasUpgrade('c',21) },
     tabFormat: [["infobox","lore"],
             "main-display",
 			"prestige-button",
@@ -555,6 +555,8 @@ addLayer("s", {
         "main-display",
 		["display-text",
 			function() {
+                if (inChallenge('c', 12)) return 'The snowdrift is unnoticeable during the storm and has no effect.'
+
                 snowBase = player.s.snowdrift
                 if (hasUpgrade('s',22)) snowBase = player.s.snowdrift.add(upgradeEffect(this.layer,22))
                 if (hasUpgrade('s',21)) snowBase = snowBase.times(upgradeEffect(this.layer,21))
@@ -563,6 +565,8 @@ addLayer("s", {
 				{}],
 		["display-text",
 			function() {
+                if (inChallenge('c', 12)) return ''
+
                 snowBase = player.s.snowdrift
                 if (hasUpgrade('s',22)) snowBase = player.s.snowdrift.add(upgradeEffect(this.layer,22))
                 if (hasUpgrade('s',21)) snowBase = snowBase.times(upgradeEffect(this.layer,21))
@@ -574,6 +578,8 @@ addLayer("s", {
 		"blank",
 		["display-text",
 			function() {
+                if (inChallenge('c', 12)) return 'The snowstorm starts immediately.'
+
                 snowBase = player.s.snowstorm
                 if (hasUpgrade('c',22)) snowBase = snowBase .times(upgradeEffect('c',22))
                 return 'A snowstorm starts forming at ' + format(snowBase) + ' snowflakes.'
@@ -585,6 +591,7 @@ addLayer("s", {
                 if (hasUpgrade('c',22)) snowBase = snowBase.times(upgradeEffect('c',22))
                 exStormment = SNOWSTORM_EFFECT
                 if (hasUpgrade('s',24)) exStormment = exStormment.add(upgradeEffect('s',24))
+                if (inChallenge('c', 12)) return 'Snowflakes have their bonus raised to the power of ' + format(exStormment)
                 return 'Snowflakes above ' + format(snowBase) + ' have their bonus raised to the power of ' + format(exStormment)
             },
 				{}],
@@ -594,20 +601,26 @@ addLayer("s", {
         "blank", 
 		["display-text",
 			function() {
+                if (inChallenge('c', 11)) return ''
+
                 cost = SNOWFLAKE_UPGRADE_COST_SCALE
                 if (hasUpgrade('s',42)) cost = cost.sub(upgradeEffect('s',42))
-                if (hasMilestone('s',2)) return "Each snowflake upgrade bought muitiplies the cost of all other snowflake upgrades by " + format(cost) + "x"
+                if (hasMilestone('s',2)) return "Each snowflake upgrade bought muitiplies the cost of all snowflake upgrades by " + format(cost) + "x"
             },
 				{}],
 		["display-text",
 			function() {
                 let outerCost = SNOWFLAKE_OUTER_UPGRADE_COST_SCALE
                 if (hasUpgrade('s',51)) outerCost = outerCost.sub(upgradeEffect('s',51))
-                if (hasMilestone('s',2) && getBuyableAmount('y',23).gte(1)) return "Each outer snowflake upgrade bought muitiplies the cost of all other snowflake upgrades by " + format(outerCost) + "x"
+
+                if (inChallenge('c', 11) && hasMilestone('s',2)) return "Each snowflake upgrade bought multiplies the cost of all snowflake upgrades by " + format(outerCost) + "x"
+                
+                if (hasMilestone('s',2) && getBuyableAmount('y',23).gte(1)) return "Each outer snowflake upgrade bought muitiplies the cost of all snowflake upgrades by " + format(outerCost) + "x"
             },
 				{}],
 		["display-text",
 			function() {
+                if (inChallenge('c', 11) && hasMilestone('s',2)) return "Outer snowflake upgrades do not require an adjacent upgrade in this challenge."
                 if (hasMilestone('s',2) && getBuyableAmount('y',23).gte(1)) return "Outer snowflake upgrades require at least one adjacent snowflake upgrade to be purchased first."
             },
 				{}],
