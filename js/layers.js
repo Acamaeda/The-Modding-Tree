@@ -261,7 +261,7 @@ addLayer("t", {
         cones = cones.pow(2)
         pineBonus = new Decimal(1)
         if (hasUpgrade('s',31)) pineBonus = pineBonus.times(upgradeEffect('s', 31))
-        if (hasUpgrade('s',31)) pineBonus = pineBonus.times(player.y.sparks.add(1).log(2).pow(3))
+        if (getBuyableAmount('y', 24).gte(1)) pineBonus = pineBonus.times(player.y.sparks.add(1).log(2).pow(3))
             cones = cones.times(pineBonus)
         return cones
     },
