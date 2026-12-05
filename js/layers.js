@@ -73,12 +73,14 @@ addLayer("m", {
             title: "Check the calendar.",
             description: "Generate 1 Christmas cheer per layer unlocked.",
             effect() {
+                if (player['c'].unlocked) return new Decimal(5)
                 if (player['y'].unlocked) return new Decimal(4)
                 if (player['s'].unlocked) return new Decimal(3)
                 if (player['t'].unlocked) return new Decimal(2)
                 return new Decimal(1)
             },
             effectDisplay() { 
+                if (player['c'].unlocked) return "Dec " + format(upgradeEffect(this.layer, this.id),0)+"th"
                 if (player['y'].unlocked) return "Dec " + format(upgradeEffect(this.layer, this.id),0)+"th"
                 if (player['s'].unlocked) return "Dec " + format(upgradeEffect(this.layer, this.id),0)+"rd"
                 if (player['t'].unlocked) return "Dec " + format(upgradeEffect(this.layer, this.id),0)+"nd"
