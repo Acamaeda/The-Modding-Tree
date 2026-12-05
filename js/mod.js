@@ -12,11 +12,13 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.5",
+	num: "0.5.1",
 	name: "December 5th: Cash",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>v0.5.1</h3><br>
+		- Fixed broken snowflake upgrade.<br>
 	<h3>v0.5</h3><br>
 		- Added cash.<br>
 		- Added Side Hustles<br>
