@@ -239,10 +239,14 @@ addLayer("t", {
     startData() { return {
         unlocked: false,
 		points: new Decimal(0),
-        pinecones: new Decimal(0)
+        pinecones: new Decimal(0),
     }},
     color: "#13911e",
-    requires: new Decimal("1e9"), // Can be a function that takes requirement increases into account
+    requires() {
+        let req = new Decimal("1e9")
+        if (hasUpgrade('c',21)) req = req.div(upgradeEffect('c',21))
+        return req.max(1)
+    },
     resource: "trees", // Name of prestige currency
     baseResource: "Christmas cheer", // Name of resource prestige is based on
     baseAmount() {return player.points}, // Get the current amount of baseResource
@@ -255,6 +259,7 @@ addLayer("t", {
         cones = cones.pow(2)
         pineBonus = new Decimal(1)
         if (hasUpgrade('s',31)) pineBonus = pineBonus.times(upgradeEffect('s', 31))
+        if (hasUpgrade('s',31)) pineBonus = pineBonus.times(player.y.sparks.add(1).log(2).pow(3))
             cones = cones.times(pineBonus)
         return cones
     },
@@ -264,6 +269,15 @@ addLayer("t", {
     update(diff) {
 		if (player[this.layer].points.gte(new Decimal(1))) player[this.layer].pinecones = player[this.layer].pinecones.add(tmp.t.effect.times(diff));
 	},
+    automate() {
+        if (!hasUpgrade('c', 11)) return
+        for (let id of [11, 12, 13, 14]) {
+            if (tmp.t.buyables[id].unlocked && tmp.t.buyables[id].canBuy)
+                buyBuyable('t', id)
+        }
+    },
+    autoPrestige() { return hasUpgrade('c',21) },
+    resetsNothing() { return hasUpgrade('c',21) }, 
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new Decimal(1)
         return mult
@@ -357,9 +371,11 @@ addLayer("t", {
             effect(x) {
                 base = new Decimal(1.7)
                 if (hasUpgrade('s',41)) base = base.add(upgradeEffect('s',41))
-                return base.pow(x)
+                eff = base.pow(x)
+                if (hasUpgrade('c',11)) eff = eff.times(upgradeEffect('c',11))
+                return eff
             },
-            canAfford() { return player[this.layer].pinecones.gte(this.cost()) },
+            canAfford() { return !inChallenge('c', 11) && player[this.layer].pinecones.gte(this.cost()) },
             buy() {
                 player[this.layer].pinecones = player[this.layer].pinecones.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
@@ -381,9 +397,11 @@ addLayer("t", {
             effect(x) {
                 base = new Decimal(1.5)
                 if (hasUpgrade('s',41)) base = base.add(upgradeEffect('s',41))
-                return base.pow(x)
+                eff = base.pow(x)
+                if (hasUpgrade('c',11)) eff = eff.times(upgradeEffect('c',11))
+                return eff
             },
-            canAfford() { return player[this.layer].pinecones.gte(this.cost()) },
+            canAfford() { return !inChallenge('c', 11) && player[this.layer].pinecones.gte(this.cost()) },
             buy() {
                 player[this.layer].pinecones = player[this.layer].pinecones.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
@@ -405,9 +423,37 @@ addLayer("t", {
             effect(x) {
                 base = new Decimal(1.3)
                 if (hasUpgrade('s',41)) base = base.add(upgradeEffect('s',41))
-                return base.pow(x)
+                eff = base.pow(x)
+                if (hasUpgrade('c',11)) eff = eff.times(upgradeEffect('c',11))
+                return eff
             },
-            canAfford() { return player[this.layer].pinecones.gte(this.cost()) },
+            canAfford() { return !inChallenge('c', 11) && player[this.layer].pinecones.gte(this.cost()) },
+            buy() {
+                player[this.layer].pinecones = player[this.layer].pinecones.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+        },
+        14: {
+            title: "Start a Christmas tree farm of your own.",
+            cost(x) { return new Decimal(3).pow(x) },
+            unlocked() { return hasChallenge('c',11) },
+            display() {
+                let data = tmp[this.layer].buyables[this.id]
+                let txt = ""
+                txt = txt + "\Finally, you're in the big leagues. Boosts Christmas cheer by 1.1x\n\n"
+                txt = txt + formatWhole(getBuyableAmount(this.layer, this.id)) + " saplings\n"
+                txt = txt + "Boosts Christmas cheer gain by " + format(data.effect) + "x\n"
+                txt = txt + "Requires " + format(data.cost) + " pinecones"
+                return txt
+            },
+            effect(x) {
+                base = new Decimal(1.1)
+                if (hasUpgrade('s',41)) base = base.add(upgradeEffect('s',41))
+                eff = base.pow(x)
+                if (hasUpgrade('c',11)) eff = eff.times(upgradeEffect('c',11))
+                return eff
+            },
+            canAfford() { return !inChallenge('c', 11) && player[this.layer].pinecones.gte(this.cost()) },
             buy() {
                 player[this.layer].pinecones = player[this.layer].pinecones.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
@@ -431,6 +477,7 @@ function snowflakeUpgradeCost() {
     let outerCost = SNOWFLAKE_OUTER_UPGRADE_COST_SCALE
     if (hasUpgrade('s',51)) outerCost = outerCost.sub(upgradeEffect('s',51))
 
+    if (inChallenge('c', 11)) return outerCost.pow(player.s.upgrades.length).times(SNOWFLAKE_COST_BASE)
     return cost.pow(innerCount).times(outerCost.pow(outerCount)).times(SNOWFLAKE_COST_BASE)
 }
 
@@ -458,16 +505,22 @@ addLayer("s", {
         mult = new Decimal(1)
         if (hasUpgrade('s',23)) mult = mult.times(upgradeEffect(this.layer,23))
         if (hasUpgrade('s',11)) mult = mult.times(upgradeEffect(this.layer,11))
+        if (hasUpgrade('c',12)) mult = mult.times(upgradeEffect('c',12))
         return mult
     },
     gainExp() { // Calculate the exponent on main currency from bonuses
         return new Decimal(1)
     },
+    passiveGeneration() { 
+        return hasUpgrade('c',22) ? 1 : 0 
+    },
     doReset(resettingLayer) {
         if (layers[resettingLayer].row > this.row) {
             let keep = []
 
-            if (hasMilestone('y', 2)) keep.push("milestones")
+            if (hasMilestone('y',2)) keep.push("milestones")
+            if (hasUpgrade('c',12)) keep.push("upgrades")
+            if (hasUpgrade('c',12)) player.s.snowflakesSpent = new Decimal(0)
 
             layerDataReset("s", keep)
         }
@@ -483,9 +536,12 @@ addLayer("s", {
         if (hasUpgrade('s',33)) exSnownent = exSnownent.add(upgradeEffect(this.layer,33))
         
         snowstorm = player.s.snowstorm
+        if (hasUpgrade('c',22)) snowstorm = snowstorm.times(upgradeEffect('c',22))
 
         exStormment = SNOWSTORM_EFFECT
         if (hasUpgrade('s',24)) exStormment = exStormment.add(upgradeEffect('s',24))
+
+        if (inChallenge('c', 12)) return Decimal.max(1, player[this.layer].points.pow(exStormment))
 
         if (player[this.layer].points.lte(snowdrift)) return player[this.layer].points.add(new Decimal(2))
         if (player[this.layer].points.lte(snowstorm)) return player[this.layer].points.add(new Decimal(2)).sub(snowdrift).pow(exSnownent).add(snowdrift)
@@ -519,12 +575,14 @@ addLayer("s", {
 		["display-text",
 			function() {
                 snowBase = player.s.snowstorm
+                if (hasUpgrade('c',22)) snowBase = snowBase .times(upgradeEffect('c',22))
                 return 'A snowstorm starts forming at ' + format(snowBase) + ' snowflakes.'
             },
 				{}],
 		["display-text",
 			function() {
                 snowBase = player.s.snowstorm
+                if (hasUpgrade('c',22)) snowBase = snowBase.times(upgradeEffect('c',22))
                 exStormment = SNOWSTORM_EFFECT
                 if (hasUpgrade('s',24)) exStormment = exStormment.add(upgradeEffect('s',24))
                 return 'Snowflakes above ' + format(snowBase) + ' have their bonus raised to the power of ' + format(exStormment)
@@ -721,6 +779,7 @@ addLayer("s", {
                 ups = player[this.layer].upgrades.length
                 base = new Decimal(6.25)
                 ups = base.pow(ups)
+                if (hasChallenge('c',12)) ups = ups.pow(2)
                 return ups
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id))+"x" },
@@ -747,7 +806,7 @@ addLayer("s", {
             unlocked() {
                 return hasMilestone('s',2) && getBuyableAmount('y', 23).gte(1)
             },
-            canAfford() { return hasUpgrade('s',22) || hasUpgrade('s',23) },
+            canAfford() { return hasUpgrade('s',22) || hasUpgrade('s',23) || inChallenge('c',11) },
         },
         21: {
             title: "Clear your neighbour's walkway.",
@@ -759,13 +818,13 @@ addLayer("s", {
                 player.s.snowflakesSpent = player.s.snowflakesSpent.plus(tmp.s.upgrades[this.id].cost)
             },
             effect() {
-                return player.t.pinecones.add(1).log(10)
+                return Decimal.max(1, player.t.pinecones.add(1).log(10))
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id))+"x" },
             unlocked() {
                 return hasMilestone('s',2) && getBuyableAmount('y', 23).gte(1)
             },
-            canAfford() { return hasUpgrade('s',22) || hasUpgrade('s',31) },
+            canAfford() { return hasUpgrade('s',22) || hasUpgrade('s',31) || inChallenge('c',11)  },
         },
         24: {
             title: "Switch to using sand.",
@@ -785,7 +844,7 @@ addLayer("s", {
             unlocked() {
                 return hasMilestone('s',2) && getBuyableAmount('y', 23).gte(1)
             },
-            canAfford() { return hasUpgrade('s',23) || hasUpgrade('s',33) },
+            canAfford() { return hasUpgrade('s',23) || hasUpgrade('s',33) || inChallenge('c',11)  },
         },
         41: {
             title: "Shake the snow off of a tree.",
@@ -803,7 +862,7 @@ addLayer("s", {
             unlocked() {
                 return hasMilestone('s',2) && getBuyableAmount('y', 23).gte(1)
             },
-            canAfford() { return hasUpgrade('s',31) || hasUpgrade('s',42) },
+            canAfford() { return hasUpgrade('s',31) || hasUpgrade('s',42) || inChallenge('c',11)  },
         },
         44: {
             title: "Hire a local teen.",
@@ -823,7 +882,7 @@ addLayer("s", {
             unlocked() {
                 return hasMilestone('s',2) && getBuyableAmount('y', 23).gte(1)
             },
-            canAfford() { return hasUpgrade('s',33) || hasUpgrade('s',43) },
+            canAfford() { return hasUpgrade('s',33) || hasUpgrade('s',43) || inChallenge('c',11)  },
         },
         51: {
             title: "Clear the sidewalks.",
@@ -841,7 +900,7 @@ addLayer("s", {
             unlocked() {
                 return hasMilestone('s',2) && getBuyableAmount('y', 23).gte(1)
             },
-            canAfford() { return hasUpgrade('s',42) || hasUpgrade('s',43) },
+            canAfford() { return hasUpgrade('s',42) || hasUpgrade('s',43) || inChallenge('c',11)  },
         },
     },
 })
@@ -855,6 +914,7 @@ addLayer("y", {
 		points: new Decimal(0),
         hearthFlames: new Decimal(0),
         hearthFlamesSpent: new Decimal(0),
+        sparks: new Decimal(0)
     }},
     color: "#faa200",
     branches: ['t'],
@@ -885,8 +945,14 @@ addLayer("y", {
     effectDescription() {
         return "which are providing you with <b>" + formatWhole(tmp.y.effect) + "</b> Hearth Flames"
     },
+    update(diff) {
+		if (getBuyableAmount('y',24).gte(1)) player[this.layer].sparks = player[this.layer].sparks.add(buyableEffect('y',24).times(diff));
+	},
     onPrestige(gain) {
         player.y.hearthFlames = player.y.hearthFlames.add(gain)
+    },
+    shouldNotify() {
+        return canBuyBuyable('y',21) || canBuyBuyable('y',22) || canBuyBuyable('y',23) || canBuyBuyable('y',24)
     },
     row: 2, // Row the layer is in on the tree (0 is the first row)
     hotkeys: [
@@ -926,6 +992,28 @@ addLayer("y", {
                 "blank",
                 "buyables"
             ]
+        },
+        "Sparks": {
+            content: [
+                ["infobox","lore"],
+                "main-display",
+                "prestige-button",
+                "blank",
+                ["display-text",
+                    function() {return 'You have ' + formatWhole(player.y.sparks) + ' sparks'},
+                        {}],
+                "blank",
+                ["display-text",
+                    function() {return 'Your yule logs produce ' + formatWhole(buyableEffect('y',24)) + " sparks per second"},
+                        {}],
+                "blank",
+                ["display-text",
+                    function() {return 'Sparks multiply pinecone gain by ' + format(player.y.sparks.add(1).log(2).pow(3)) + "x"},
+                        {}],
+            ],
+            unlocked() {
+                return getBuyableAmount('y',24).gte(1)
+            }
         }
     },
     infoboxes: {
@@ -1018,9 +1106,9 @@ addLayer("y", {
             },
         },
         22: {
-            title: "Steps Around the Christmas Tree",
+            title: "Steps Around The Christmas Tree",
             cost() { return new Decimal(1) },
-            unlocked() { return player.t.unlocked},
+            unlocked() { return player.s.unlocked},
             display() {
                 let data = tmp[this.layer].buyables[this.id]
                 let txt = ""
@@ -1051,11 +1139,11 @@ addLayer("y", {
         23: {
             title: "We Built A Snowman",
             cost() { return new Decimal(1) },
-            unlocked() { return player.t.unlocked},
+            unlocked() { return player.y.unlocked},
             display() {
                 let data = tmp[this.layer].buyables[this.id]
                 let txt = ""
-                txt = txt + "\nIt was three times your size!. \n\nUnlocks six new snowflake upgrades and improves the 5 snowflake milestone (10% -> 100%).'\n\n"
+                txt = txt + "\nIt was three times your size! \n\nUnlocks six new snowflake upgrades and improves the 5 snowflake milestone (10% -> 100%).\n\n"
                 txt = txt + "Requires " + format(data.cost) + " Hearth Flames"
                 return txt
             },
@@ -1077,7 +1165,186 @@ addLayer("y", {
                 }
             },
         },
+        24: {
+            title: "We Needed A Fourth Stocking",
+            cost() { return new Decimal(1) },
+            unlocked() { return player.c.unlocked},
+            display() {
+                let data = tmp[this.layer].buyables[this.id]
+                let txt = ""
+                txt = txt + "\nLife will never be the same. \n\nUnlocks sparks, produced based on your yule logs.\n\n"
+                txt = txt + "Requires " + format(data.cost) + " Hearth Flames"
+                return txt
+            },
+            effect() {
+                return player.y.points.pow(3)
+            },
+            canAfford() {
+                return player[this.layer].hearthFlames.gte(this.cost()) &&
+                    getBuyableAmount(this.layer, this.id).lt(1)
+            },
+            buy() {
+                player[this.layer].hearthFlames = player[this.layer].hearthFlames.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                player[this.layer].hearthFlamesSpent = player[this.layer].hearthFlamesSpent.add(this.cost())
+            },
+            style() {
+                return {
+                    backgroundColor: getBuyableAmount(this.layer, this.id).gte(1) ? "#eebe22":"#59452f",
+                }
+            },
+        },
     },
     layerShown(){return player.s.unlocked},
 })
 
+addLayer("c", {
+    name: "cash", // This is optional, only used in a few places, If absent it just uses the layer id.
+    symbol: "C", // This appears on the layer's node. Default is the id with the first letter capitalized
+    position: 1, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
+    startData() { return {
+        unlocked: false,
+		points: new Decimal(0),
+    }},
+    color: "#70e224",
+    branches: [['t'],['s']],
+    requires: new Decimal("4e175"), // Can be a function that takes requirement increases into account
+	roundUpCost: true,
+    resource: "cash", // Name of prestige currency
+    baseResource: "Christmas cheer", // Name of resource prestige is based on
+    baseAmount() {return player.points}, // Get the current amount of baseResource
+    type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
+    base: 2,
+    exponent: 0.05, // Prestige currency exponent
+    gainMult() { // Calculate the multiplier for main currency from bonuses
+        mult = new Decimal(1)
+        return mult
+    },
+    gainExp() { // Calculate the exponent on main currency from bonuses
+        return new Decimal(1)
+    },
+    row: 2, // Row the layer is in on the tree (0 is the first row)
+    hotkeys: [
+        {key: "C", description: "C: Reset for cash", onPress(){if (canReset(this.layer)) doReset(this.layer)}},
+    ],
+    tabFormat: {
+        "Main Tab": {
+            content: [
+                ["infobox","lore"],
+                "main-display",
+                "blank",
+                "prestige-button",
+                "blank",
+                ["display-text",
+                    function() {return 'Your best cash is ' + formatWhole(player.c.best) },
+                        {}],
+                "blank",
+                "upgrades",
+            ]
+        },
+        "Side Hustles": {
+            content: [
+                ["infobox","lore"],
+                "main-display",
+                "prestige-button",
+                "blank",
+                ["display-text",
+                    function() {return 'Side Hustles reset your snowflake upgrades.'},
+                        {}],
+                "blank",
+                "challenges",
+            ],
+            unlocked() {
+                return hasUpgrade('c',13)
+            }
+        }
+    },
+    infoboxes: {
+        lore: {
+            title: "The Ghost Of Christmas Present",
+            body() {
+                return "You awake with a start, once again. Above you is another ghost, this time extending a hand and inviting you along. You accept, and are shown pictures of all the numbers you have going up. You feel like you should be doing more. It is almost Christmas. Perhaps you can work a little harder to make it better for your family.";
+            },
+        },
+    },
+    layerShown(){return player.y.unlocked},
+    upgrades: {
+        11: {
+            title: "Buy saplings from the nursery.",
+            description: "Autobuys sapling plots, and multiplies their effect.",
+            cost() {
+                return new Decimal(1)
+            },
+            effect() {
+                return new Decimal(100)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id))+"x" },
+        },
+        12: {
+            title: "Subscribe to Weather Insiders.",
+            description: "Keep snowflake upgrades on all resets and boost snowflake gain.",
+            cost() {
+                return new Decimal(50)
+            },
+            effect() {
+                return new Decimal(2500)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id))+"x" },
+        },
+        13: {
+            title: "Pay a recruiter to pass around your resume.",
+            description: "Unlocks Side Hustles.",
+            cost() {
+                return new Decimal(500)
+            },
+        },
+        21: {
+            title: "Contract out lumberjacking.",
+            description: "Autobuy trees, and they reset nothing. Divide tree cost based on best cash.",
+            cost() {
+                return new Decimal(1000)
+            },
+            effect() {
+                return player.c.best.add(1).pow(1.5)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id))+"x" },
+            unlocked() { return hasChallenge('c',11) },
+        },
+        22: {
+            title: "Build snow fences.",
+            description: "Produce 100% of snowflakes gain per second, and boosts snowstorm start based on best cash.",
+            cost() {
+                return new Decimal("1e5")
+            },
+            effect() {
+                return Decimal.max(1, player.c.best.add(1).log(10)).pow(3)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id))+"x" },
+            unlocked() { return hasChallenge('c',12) },
+        },
+    },
+    challenges: {
+    11: {
+        name: "Become An Influencer",
+        challengeDescription: "You can't buy saplings. Every snowflake upgrades scales by the outer snowflake scale, but you can buy any snowflake upgrade.<br>",
+        goalDescription: "Reach 1e95 Christmas cheer",
+        rewardDescription: "Unlock the fourth sapling plot and a new cash upgrade.",
+        onEnter() {
+            player.s.upgrades = []
+            player.s.snowflakesSpent = new Decimal(0)
+        },
+        canComplete: function() {return player.points.gte(1e95)},
+    },
+    12: {
+        name: "Snowplow Driver",
+        challengeDescription: "The snowstorm effect starts immediately. Snowdrifts still form, but do not affect the snowflake effect.<br>",
+        onEnter() {
+            player.s.upgrades = []
+            player.s.snowflakesSpent = new Decimal(0)
+        },
+        goalDescription: "Reach 1e170 Christmas cheer",
+        rewardDescription: "Square the effect of 'Buy a snowblower.', and unlock a new cash upgrade.",
+        canComplete: function() {return player.points.gte("1e170")},
+    },
+}
+})
