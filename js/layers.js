@@ -1471,7 +1471,6 @@ addLayer("l", {
     name: "legacy essence",
     symbol: "L",
     position: 2,
-    row: 2,
     startData() { return { 
         unlocked: false, 
         points: new Decimal(0) 
@@ -1479,6 +1478,7 @@ addLayer("l", {
     color: "#286b2e",
     branches: ['s'],
     requires: new Decimal("1e290"),
+    roundUpCost: true,
     resource: "legacy essence",
     baseResource: "Christmas cheer",
     baseAmount() { return player.points },
@@ -1486,11 +1486,15 @@ addLayer("l", {
     base: new Decimal(2),
     exponent: 1,
     roundUpCost: true,
+    hotkeys: [
+        {key: "L", description: "L: Reset for legacy essence", onPress(){if (canReset(this.layer)) doReset(this.layer)}},
+    ],
     gainMult() { 
         return new Decimal(1) },
     gainExp() { 
         return new Decimal(1) 
     },
+    row: 2,
     getNextAt(canMax) {
         let owned = player[this.layer].points
         return legacyCost(owned)
