@@ -12,8 +12,8 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.5.1",
-	name: "December 5th: Cash",
+	num: "0.6",
+	name: "December 6th: Legacy Essences",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
@@ -55,7 +55,7 @@ let winText = `Congratulations! You have reached the goal for Day 5. Come back t
 var doNotCallTheseFunctionsEveryTick = ["blowUpEverything"]
 
 function getStartPoints(){
-    return new Decimal(modInfo.initialStartPoints)
+    return new Decimal(modInfo.initialStartPoints)	
 }
 
 // Determines if it should show points/sec
@@ -76,6 +76,7 @@ function getPointGen() {
 	if (hasUpgrade('m',24)) gain = gain.times(upgradeEffect('m',24))
 	if (hasUpgrade('m',22)) gain = gain.times(upgradeEffect('m',22))
 	if (hasUpgrade('m',33)) gain = gain.times(upgradeEffect('m',33))
+	if (hasChallenge('c',21) ) gain = gain.times(upgradeEffect('m',32).add(1))
 	gain = gain.mul(buyableEffect('t',11))
 	gain = gain.mul(buyableEffect('t',12))
 	gain = gain.mul(tmp.s.effect)
@@ -93,7 +94,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.points.gte(new Decimal("5e290"))
+	return player.points.gte(new Decimal("6e555"))
 }
 
 
