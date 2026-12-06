@@ -17,6 +17,10 @@ let VERSION = {
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>v0.6</h3><br>
+		- Added legacy essences.<br>
+		- Added Essence Upgrades. <br>
+		- Added the fifth Fireplace.<br>
 	<h3>v0.5.1</h3><br>
 		- Fixed broken snowflake upgrade.<br>
 	<h3>v0.5</h3><br>
