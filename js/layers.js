@@ -27,6 +27,31 @@ addLayer("S", {
         {key: "s", description: "S: Planck Lengths are pretty short. Let's combine them to make Strings!", onPress(){if (canReset(this.layer)) doReset(this.layer)}},
     ],
     layerShown(){return true},
+    buyables: {
+        11: {
+            title: "Connectivity",
+            cost(x) { return new Decimal(250).mul(Decimal.pow(1.01, x)) },
+            display() { return `
+                Connect the strings!<br>
+                Per level, multiply PL by 1.05.<br>
+                Amount bought: ${getBuyableAmount("S", 11)} / 50<br>
+                Cost: ${cost(x)}.`},
+            canAfford() { 
+                return player[this.layer].points.gte(this.cost()) && getBuyableAmount("S", 11).lt(50)
+            },
+            buy() {
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            unlocked() {
+                if (hasUpgrade("S", 22)) return true
+                else return false
+            },
+            effect(x) {
+                return Decimal.pow(1.05, x)
+            }
+        }
+    }
     upgrades: {
         11: {
             title: "Double up!",
@@ -59,6 +84,16 @@ addLayer("S", {
             effectDisplay() {
                 return "x" + format(upgradeEffect(this.layer, this.id))
             }
+        },
+        21: {
+            title: "Strength in numbers",
+            description: "Connect the strings! Triple strings and double PL.",
+            cost: new Decimal(30)
+        },
+        22: {
+            title: "Flexibility",
+            description: "A nice x6.9 PL and the first buyable.",
+            cost: new Decimal(100)
         }
     }
 })
