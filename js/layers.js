@@ -31,12 +31,12 @@ addLayer("S", {
         11: {
             title: "Double up!",
             desc: "Double PL gain.",
-            cost: newDecimal(1)
+            cost: new Decimal(1)
         },
         12: {
             title: "One and a half up...?",
             desc: "Multiplies PL gain by 1.5",
-            cost: new.Decimal(2)
+            cost: new Decimal(2)
         }
     }
 })
