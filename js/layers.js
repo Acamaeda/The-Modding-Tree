@@ -15,6 +15,7 @@ addLayer("S", {
     exponent: 0.5, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         let mult = new Decimal(1)
+        if (...)
         return mult
     },
     gainExp() { // Calculate the exponent on main currency from bonuses
@@ -36,6 +37,16 @@ addLayer("S", {
             title: "One and a half up...?",
             description: "Multiplies PL gain by 1.5",
             cost: new Decimal(2)
+        },
+        13: {
+            title: "Piling up",
+            description: "Now we're talking! Multiplies PL gain by 3."
+            cost: new Decimal(5)
+        },
+        14: {
+            title: "Stringification",
+            description: "Everything must turn to strings... x2.5 Strings.",
+            cost: new Decimal(10)
         }
     }
 })
