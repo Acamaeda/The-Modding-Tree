@@ -47,6 +47,18 @@ addLayer("S", {
             title: "Stringification",
             description: "Everything must turn to strings... x2.5 Strings.",
             cost: new Decimal(10)
+        },
+        15: {
+            title: "Maybe it was all a line",
+            description: `Strings boosts PL.
+            <i>Formula: sqrt(Strings)<i>.`,
+            cost: new Decimal(15),
+            effect() {
+                return player.points.sqrt(player.S.points.add(1))
+            },
+            effectDisplay() {
+                return "x" + format(upgradeEffect(this.layer, this.id))
+            }
         }
     }
 })
