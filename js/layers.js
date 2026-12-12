@@ -54,7 +54,7 @@ addLayer("S", {
             <i>Formula: sqrt(Strings)<i>.`,
             cost: new Decimal(15),
             effect() {
-                return player.S.points.sqrt()
+                return player.S.points.add(1).sqrt()
             },
             effectDisplay() {
                 return "x" + format(upgradeEffect(this.layer, this.id))
