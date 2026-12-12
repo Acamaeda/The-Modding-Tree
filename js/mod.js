@@ -17,12 +17,12 @@ let VERSION = {
 }
 
 let changelog = `<h1>Changelog:</h1><br>
- <h2>a.bc<h2><br>
+ <h2>a.bc</h2><br>
 	- a is the Major versions,<br>
 	- b is the Minor versions,<br>
 	- c is the bugfixes (displayed in a letter)<br>
 	<h3>v0.0 - Release</h3><br>
-		- <i>The game has released!<i><br>
+		- <i>The game has released!</i><br>
 	<h3>v0.1 - Expansion</h3><br>
 	 - Added some more upgrades to String.<br>
 		- Bumped endgame to 1500 Planck Lengths.`
