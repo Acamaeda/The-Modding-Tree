@@ -17,7 +17,7 @@ let VERSION = {
 }
 
 let changelog = `<h1>Changelog:</h1><br>
-	<h3>v0.0</h3><br>
+	<h3>v0.0 - Release</h3><br>
 		- <i>The game has released!<i><br>`
 
 let winText = `Congrats! To be honest, this is very barebones, so stay tuned for more!`
