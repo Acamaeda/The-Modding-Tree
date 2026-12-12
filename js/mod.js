@@ -12,13 +12,20 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.0",
+	num: "0.1",
 	name: "Release",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+ <h2>a.bc<h2>
+	- a is the Major versions,
+	- b is the Minor versions,
+	- c is the bugfixes (displayed in a letter)
 	<h3>v0.0 - Release</h3><br>
-		- <i>The game has released!<i><br>`
+		- <i>The game has released!<i><br>
+	<h3>v0.1 - Expansion</h3><br>
+	 - Added some more upgrades to String.
+		- Bumped endgame to 1500 Planck Lengths.`
 
 let winText = `Congrats! To be honest, this is very barebones, so stay tuned for more!`
 
@@ -44,6 +51,7 @@ function getPointGen() {
 	if (hasUpgrade('S', 11)) gain = gain.times(2)
  if (hasUpgrade('S', 12)) gain = gain.times(1.5)
 	if (hasUpgrade("S", 13)) gain = gain.times(3)
+	if (hasUpgrade("S", 15)) gain = gain.times(upgradeEffect('s', 15))
 	
 	return gain
 }
@@ -58,7 +66,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.points.gte(new Decimal("350"))
+	return player.points.gte(new Decimal("1500"))
 }
 
 
