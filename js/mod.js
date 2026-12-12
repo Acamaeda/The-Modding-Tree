@@ -16,16 +16,19 @@ let VERSION = {
 	name: "Release",
 }
 
-let changelog = `<h1>Changelog:</h1><br>
- <h2>a.bc</h2><br>
-	- a is the Major versions,<br>
-	- b is the Minor versions,<br>
-	- c is the bugfixes (displayed in a letter)<br>
-	<h3>v0.0 - Release</h3><br>
-		- <i>The game has released!</i><br>
-	<h3>v0.1 - Expansion</h3><br>
-	 - Added some more upgrades to String.<br>
-		- Bumped endgame to 1500 Planck Lengths.`
+let changelog = `<h1>Changelog:</h1>
+	<div style="width: 100%"><h2>a.bc</h2></div>
+	<div style="width: 100%">- a is the Major versions,</div>
+	<div style="width: 100%">- b is the Minor versions,</div>
+	<div style="width: 100%">- c is the bugfixes (displayed in a letter)</div>
+	<br>
+	<div style="width: 100%"><h3>v0.0 - Release</h3></div>
+	<div style="width: 100%">- <i>The game has released!</i></div>
+	<br>
+	<div style="width: 100%"><h3>v0.1 - Expansion</h3></div>
+	<div style="width: 100%">- Added some more upgrades to String.</div>
+	<div style="width: 100%">- Bumped endgame to 1500 Planck Lengths.</div>`
+
 
 let winText = `Congrats! To be honest, this is very barebones, so stay tuned for more!`
 
