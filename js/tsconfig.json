@@ -1,1 +1,12 @@
-// This is flipping me out, WHAT DO YOU FLIPPING MRSM I NEED TO GET A TYPESCRIPT CONFIG FILE IN JSON??????
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
