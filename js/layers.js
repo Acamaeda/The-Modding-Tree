@@ -34,6 +34,7 @@ addLayer("S", {
             display() { return `
                 Connect the strings!<br>
                 Per level, multiply PL by 1.05.<br>
+                Current effect: ${buyableEffect("S", 11)}<br>
                 Amount bought: ${getBuyableAmount("S", 11)} / 50<br>
                 Cost: ${cost(x)}.`},
             canAfford() { 
