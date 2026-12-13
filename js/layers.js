@@ -79,12 +79,14 @@ addLayer("S", {
         11: {
             title: "Connectivity",
             cost(x) { return new Decimal(250).mul(Decimal.pow(1.01, x)) },
-            display() { return `
+            display() { 
+                const amount = getBuyableAmount("S", 11)
+                return `
                 Connect the strings!<br>
                 Per level, multiply PL by 1.05.<br>
                 Current effect: x${format(buyableEffect("S", 11))}<br>
-                Amount bought: ${getBuyableAmount("S", 11)} / 50<br>
-                Cost: ${format(this.cost(getBuyableAmount("S", 11)))}.`},
+                Amount bought: ${amount} / 50<br>
+                Cost: ${format(this.cost(amount))}.`},
             canAfford() { 
                 return player[this.layer].points.gte(this.cost(getBuyableAmount(this.layer, this.id)))
             },
