@@ -32,7 +32,7 @@ addLayer("S", {
             content: [
                 "main-display",
                 "blank",
-                "infoboxes",
+                ["infobox", "start"],
                 "prestige-button",
                 "blank",
                 "upgrades"
@@ -41,6 +41,7 @@ addLayer("S", {
         "Buyables": {
             content: [
                 "main-display",
+                ["infobox", "help"],
                 "buyables"
             ],
             unlocked() {
