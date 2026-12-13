@@ -42,7 +42,11 @@ addLayer("S", {
             content: [
                 "main-display",
                 "buyables"
-            ]
+            ],
+            unlocked() {
+                if (hasUpgrade("S", 22))) return true
+                else return false
+            }
         }
     },
     layerShown(){return true},
@@ -61,7 +65,12 @@ addLayer("S", {
             Suddenly, you came across... something. A "buyable", as they call it.
             <br>
             It could help you on the venture into Size. Probably harmless?
-            `
+            `,
+            unlocked() {
+                if (hasUpgrade("S", 22)) return true
+                else return false
+            }
+        }
     },
     buyables: {
         11: {
