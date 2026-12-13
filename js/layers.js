@@ -84,7 +84,7 @@ addLayer("S", {
                 Per level, multiply PL by 1.05.<br>
                 Current effect: x${format(buyableEffect("S", 11))}<br>
                 Amount bought: ${getBuyableAmount("S", 11)} / 50<br>
-                Cost: ${format(this.cost())}.`},
+                Cost: ${format(this.cost(getBuyableAmount("S", 11)))}.`},
             canAfford() { 
                 return player[this.layer].points.gte(this.cost(getBuyableAmount(this.layer, this.id)))
             },
