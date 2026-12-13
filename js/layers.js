@@ -27,6 +27,17 @@ addLayer("S", {
     hotkeys: [
         {key: "s", description: "S: Planck Lengths are pretty short. Let's combine them to make Strings!", onPress(){if (canReset(this.layer)) doReset(this.layer)}},
     ],
+    tabFormat: {
+        "Main": {
+            content: [
+                ["prestige-button"],
+                "upgrades"
+            ]
+        },
+        "Buyables": {
+            content: ["buyables"]
+        }
+    },
     layerShown(){return true},
     buyables: {
         rows: 1,
