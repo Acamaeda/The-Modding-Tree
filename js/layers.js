@@ -17,6 +17,8 @@ addLayer("S", {
         let mult = new Decimal(1)
         if (hasUpgrade("S", 14)) mult = mult.times(2.5)
         if (hasUpgrade("S", 21)) mult = mult.times(3)
+        if (hasUpgrade("S", 23)) mult = mult.times(upgradeEffect("S", 23))
+        if (hasUpgrade("S", 24)) mult = mult.times(1.75)
         return mult
     },
     gainExp() {
@@ -82,12 +84,12 @@ addLayer("S", {
                 Per level, multiply PL by 1.05.<br>
                 Current effect: x${format(buyableEffect("S", 11))}<br>
                 Amount bought: ${getBuyableAmount("S", 11)} / 50<br>
-                Cost: ${format(this.cost(getBuyableAmount(this.layer, this.id)))}.`},
+                Cost: ${format(this.cost())}.`},
             canAfford() { 
-                return player[this.layer].points.gte(this.cost())
+                return player[this.layer].points.gte(this.cost(getBuyableAmount(this.layer, this.id)))
             },
             buy() {
-                player[this.layer].points = player[this.layer].points.sub(this.cost())
+                player[this.layer].points = player[this.layer].points.sub(this.cost(getBuyableAmount(this.layer, this.id)))
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             purchaseLimit: 50,
@@ -124,6 +126,7 @@ addLayer("S", {
         15: {
             title: "Maybe it was all a line",
             description: `Strings boosts PL.
+            <br>
             <i>Formula: sqrt(Strings)</i>.`,
             cost: new Decimal(15),
             effect() {
@@ -142,6 +145,29 @@ addLayer("S", {
             title: "Flexibility",
             description: "A nice x6.9 PL and the first buyable.",
             cost: new Decimal(100)
+        },
+        23: {
+            title: "Infinitesimal",
+            description: `They gave PL a boost, so now it's time for PL to pay them back.<br>
+            PL boosts strings.<br>
+            <i>Formula: log10(sqrt(PL)).</i>`,
+            cost: new Decimal(1250),
+            effect() {
+                return player.points.sqrt().log10().max(1)
+            },
+            effectDisplay() {
+                return "x" + format(upgradeEffect(this.layer, this.id))
+            }
+        },
+        24: {
+            title: "Conga line",
+            description: "x1.75 Strings.",
+            cost: new Decimal(5000)
+        },
+        25: {
+            title: "Connected",
+            description: "Double PL.",
+            cost: new Decimal(12500)
         }
     }
 })
