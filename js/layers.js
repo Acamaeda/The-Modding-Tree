@@ -41,12 +41,13 @@ addLayer("S", {
                 Amount bought: ${getBuyableAmount("S", 11)} / 50<br>
                 Cost: ${cost(x)}.`},
             canAfford() { 
-                return player[this.layer].points.gte(this.cost()) && getBuyableAmount("S", 11).lt(50)
+                return player[this.layer].points.gte(this.cost()) && getBuyableAmount("S", 11)
             },
             buy() {
                 player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
+            purchaseLimit: 50,
             unlocked() {
                 if (hasUpgrade("S", 22)) return true
                 else return false
