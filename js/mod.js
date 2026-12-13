@@ -36,6 +36,10 @@ let changelog = `<h1>Changelog:</h1>
 		<br>
 		<div style="width: 100%"><h3>v0.2a - There's not even a number?? Really??</h3></div>
 		<div style="width: 100%">- Fixed a bug where String gain can be NaN.</h3></div>
+		<br>
+		<div style="width: 100%"><h3>v1.0 - Antiparticles</h3></div>
+		<div style="width: 100%">- Added Antiparticles.</h3></div>
+		<div style="width: 100%">- Endgame: 1 million Planck Lengths, and 25 total Antiparticles.</h3></div>
 	`
 
 
@@ -83,7 +87,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.points.gte(new Decimal("25000"))
+	return player.points.gte(new Decimal("1e6")) && player.anp.total.gte(25)
 }
 
 
