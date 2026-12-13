@@ -103,7 +103,9 @@ addLayer("S", {
                 else return false
             },
             effect(x) {
-                return Decimal.pow(1.05, x)
+                const effect = Decimal.pow(1.05, x)
+                if (hasMilestone("anp", 1)) effect = effect.mult(2)
+                return effect
             }
         }
     },
@@ -178,7 +180,18 @@ addLayer("S", {
             description: "Double PL.",
             cost: new Decimal(12500)
         }
-    }
+    },
+    doReset(resettingLayer) {
+        if (layers[resettingLayer].row <= this.row) return
+        
+        let keep = []
+        let keptUpgs = []
+        if (hasMilestone("anp", 2)) {
+            keptUpgs = upgrades.filter(upgrade => Math.floor(upgrade.id / 10) === 1)
+        }
+        
+        layerDataReset(this.layer, keep)
+        player[this.layer].upgrades = keptUpgs
 })
 addLayer("anp", {
     name: "Antiparticles",
@@ -206,6 +219,20 @@ addLayer("anp", {
             effectDescription: "Triple String and PL gain!",
             done() {
                 return player[this.layer].total.gte(1)
+            }
+        },
+        1: {
+            requirementDescription: "3 total Antiparticles",
+            effectDescription: "Double 'Connectivity''s effect.",
+            done() {
+                return player[this.layer].total.gte(3)
+            }
+        },
+        2: {
+            requirementDescription: "10 total Antiparticles",
+            effectDescription: "Keep the first 5 String upgrades on reset.",
+            done() {
+                return player[this.layer].total.gte(10)
             }
         }
     },
@@ -239,6 +266,9 @@ addLayer("anp", {
             display() {
                 return ["one", "1%", "10%", "100%"][player[this.layer].spendMode]
             },
+            canClick() {
+                return true
+            },
             onClick() {
                 player[this.layer].spendMode = (player[this.layer].spendMode + 1) % 4
             },
@@ -251,7 +281,7 @@ addLayer("anp", {
             display() {
                 return `This antiparticle boosts PL.<br>
                 Formula: sqrt(antiparticles spent).<br>
-                Current: x${clickableEffect("anp", 21)}
+                Current: x${format(clickableEffect("anp", 21))}
                 About to spend: ${format(layers.anp.getSpendCost())} Antiparticles.`
             },
             canClick() {
@@ -274,7 +304,7 @@ addLayer("anp", {
             display() {
                 return `This antiparticle boosts String gain.<br>
                 Formula: (antiparticles spent)^1.5.<br>
-                Current: x${clickableEffect("anp", 22)}
+                Current: x${format(clickableEffect("anp", 22))}
                 About to spend: ${format(layers.anp.getSpendCost())} Antiparticles.`
             },
             canClick() {
@@ -297,7 +327,7 @@ addLayer("anp", {
             display() {
                 return `This antiparticle boosts String Upgrade 15 and 23.<br>
                 Formula: log10(antiparticles spent).<br>
-                Current: x${clickableEffect("anp", 23)}
+                Current: x${format(clickableEffect("anp", 23))}
                 About to spend: ${format(layers.anp.getSpendCost())} Antiparticles.`
             },
             canClick() {
@@ -316,5 +346,15 @@ addLayer("anp", {
             }
         }
     },
-    color: "#b23cc9"
+    color: "#b23cc9",
+    infoboxes: {
+        huh: {
+            title: "Huh, what is this?",
+            description: `You come across something extremely tiny.<br>
+            But, you <i>recognize</i> it's structure...<br>
+            It's the protons, neutrons and electrons you already know.<br>
+            <i>But... it's inverted?</i><br>
+            You decide to <strong>utilize</strong> the power of those particles.`
+        }
+    }
 })
