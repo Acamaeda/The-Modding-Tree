@@ -197,6 +197,7 @@ addLayer("anp", {
     },
     requires: new Decimal(50000),
     resource: "Antiparticles",
+    type: "normal",
     baseResource: "Strings",
     baseAmount() { return player.S.points },
     milestones: {
