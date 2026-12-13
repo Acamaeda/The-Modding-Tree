@@ -16,6 +16,7 @@ addLayer("S", {
     gainMult() {
         let mult = new Decimal(1)
         if (hasUpgrade("S", 14)) mult = mult.times(2.5)
+        if (hasUpgrade("S", 21)) mult = mult.times(3)
         return mult
     },
     gainExp() {
@@ -28,6 +29,8 @@ addLayer("S", {
     ],
     layerShown(){return true},
     buyables: {
+        rows: 1,
+        cols: 1,
         11: {
             title: "Connectivity",
             cost(x) { return new Decimal(250).mul(Decimal.pow(1.01, x)) },
