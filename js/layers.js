@@ -30,18 +30,21 @@ addLayer("S", {
     tabFormat: {
         "Main": {
             content: [
+                "main-display",
                 ["prestige-button"],
+                "blank",
                 "upgrades"
             ]
         },
         "Buyables": {
-            content: ["buyables"]
+            content: [
+                "main-display",
+                "buyables"
+            ]
         }
     },
     layerShown(){return true},
     buyables: {
-        rows: 1,
-        cols: 1,
         11: {
             title: "Connectivity",
             cost(x) { return new Decimal(250).mul(Decimal.pow(1.01, x)) },
@@ -50,9 +53,9 @@ addLayer("S", {
                 Per level, multiply PL by 1.05.<br>
                 Current effect: ${buyableEffect("S", 11)}<br>
                 Amount bought: ${getBuyableAmount("S", 11)} / 50<br>
-                Cost: ${cost(x)}.`},
+                Cost: ${format(this.cost())}.`},
             canAfford() { 
-                return player[this.layer].points.gte(this.cost()) && getBuyableAmount("S", 11)
+                return player[this.layer].points.gte(this.cost()) && getBuyableAmount("S", 11).lt(50)
             },
             buy() {
                 player[this.layer].points = player[this.layer].points.sub(this.cost())
