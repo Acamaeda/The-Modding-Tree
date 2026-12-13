@@ -193,7 +193,7 @@ addLayer("anp", {
         antielectronSpent: new Decimal(0)
     }},
     layerShown() {
-        return hasUpgrade("S", 25)
+        return hasUpgrade("S", 25) || player[this.layer].unlocked
     },
     requires: new Decimal(50000),
     resource: "Antiparticles",
