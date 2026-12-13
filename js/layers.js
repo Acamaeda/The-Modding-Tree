@@ -52,7 +52,7 @@ addLayer("S", {
                 return Decimal.pow(1.05, x)
             }
         }
-    }
+    },
     upgrades: {
         11: {
             title: "Double up!",
