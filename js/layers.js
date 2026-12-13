@@ -2,6 +2,7 @@ addLayer("S", {
     name: "Strings",
     symbol: "S",
     position: 0,
+    branches: ["anp"]
     startData() { return {
         unlocked: true,
         points: new Decimal(0),
@@ -17,8 +18,9 @@ addLayer("S", {
         let mult = new Decimal(1)
         if (hasUpgrade("S", 14)) mult = mult.times(2.5)
         if (hasUpgrade("S", 21)) mult = mult.times(3)
-        if (hasUpgrade("S", 23)) mult = mult.times(upgradeEffect("S", 23))
+        if (hasUpgrade("S", 23)) mult = mult.times(upgradeEffect("S", 23)).times(clickableEffect("anp", 23))
         if (hasUpgrade("S", 24)) mult = mult.times(1.75)
+        mult = mult.times(clickableEffect("anp", 22)))
         return mult
     },
     gainExp() {
@@ -172,4 +174,129 @@ addLayer("S", {
             cost: new Decimal(12500)
         }
     }
+})
+addLayer("anp", {
+    name: "Antiparticles",
+    "symbol": "anp",
+    row: 1,
+    startData() { return {
+        unlocked: false,
+        points: new Decimal(0),
+        spendMode: 0
+    }},
+    layerShown() {
+        return hasUpgrade("S", 25)
+    },
+    requires: new Decimal(50000),
+    resource: "Antiparticles",
+    baseResource: "Strings",
+    baseAmount() { return player.Strings },
+    milestones: {
+        requirementDescription: "1 total Antiparticle",
+        effectDescription: "Triple String and PL gain!",
+        done() {
+            return player[this.id].total.gte(1)
+        }
+    },
+    getResourceSpent(state) {
+        switch (state) {
+            case "one": {
+                return new Decimal(1)
+            }
+            case "1%": {
+                return player.anp.points.divide(100).floor()
+            }
+            case "10%": {
+                return player.anp.points.divide(10).floor()
+            }
+            case "100%": {
+                return player.anp.points
+            }
+            default: {
+                return "unknown"
+            }
+        }
+    }
+    clickables: {
+        rows: 2,
+        cols: 3,
+        states: ["one", "1%", "10%", "100%"],
+        getCost() {
+            return getResourceSpent(states[player.anp.spendMode])
+        }
+        11: {
+            display() {
+                return states[player[this.layer].spendMode]
+            },
+            onClick() {
+                player[this.layer].spendMode = player[this.layer].spendMode % 4 + 1
+            style() {
+                return {"min-height": "50px", "width": "80px"}
+            }
+        },
+        21: {
+            title: "Antiproton",
+            spent: new Decimal(0),
+            display() {
+                return `This antiparticle boosts PL.<br>
+                Formula: sqrt(antiparticles spent).<br>
+                Current: x${clickableEffect("anp", 21)}
+                About to spend: ${this.getCost()} Antiparticles.`
+            },
+            canClick() {
+                const amount = this.getCost()
+                return player.anp.points.gte(amount)
+            },
+            onClick() {
+                const amount = this.getCost()
+                player.anp.points.sub(amount)
+                this.spent.add(amount)
+            effect() {
+                return this.spent.add(1).pow(0.5)
+            }
+        },
+        22: {
+            title: "Antineutron",
+            spent: new Decimal(0),
+            display() {
+                return `This antiparticle boosts String gain.<br>
+                Formula: (antiparticles spent)^1.5.<br>
+                Current: x${clickableEffect("anp", 22)}
+                About to spend: ${this.getCost()} Antiparticles.`
+            },
+            canClick() {
+                const amount = this.getCost()
+                return player.anp.points.gte(amount)
+            },
+            onClick() {
+                const amount = this.getCost()
+                player.anp.points.sub(amount)
+                this.spent.add(amount)
+            effect() {
+                return this.spent.pow(1.5)
+            }
+        },
+        23: {
+            title: "Antielectron",
+            spent: new Decimal(0),
+            display() {
+                return `This antiparticle boosts String Upgrade 15 and 23.<br>
+                Formula: log10(antiparticles spent).<br>
+                Current: x${clickableEffect("anp", 23)}
+                About to spend: ${this.getCost()} Antiparticles.`
+            },
+            canClick() {
+                const amount = this.getCost()
+                return player.anp.points.gte(amount)
+            },
+            onClick() {
+                const amount = this.getCost()
+                player.anp.points.sub(amount)
+                this.spent.add(amount)
+            effect() {
+                return this.spent.max(1).log10()
+            }
+        }
+    }
+    color: "#b23cc9"
 })
