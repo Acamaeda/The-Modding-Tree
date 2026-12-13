@@ -38,6 +38,7 @@ addLayer("S", {
                 "main-display",
                 "blank",
                 ["infobox", "start"],
+                "blank",
                 "prestige-button",
                 "blank",
                 "upgrades"
@@ -103,7 +104,7 @@ addLayer("S", {
                 else return false
             },
             effect(x) {
-                const effect = Decimal.pow(1.05, x)
+                let effect = Decimal.pow(1.05, x)
                 if (hasMilestone("anp", 1)) effect = effect.times(2)
                 return effect
             }
@@ -187,11 +188,12 @@ addLayer("S", {
         let keep = []
         let keptUpgs = []
         if (hasMilestone("anp", 2)) {
-            keptUpgs = upgrades.filter(upgrade => Math.floor(upgrade.id / 10) === 1)
+            keptUpgs = player[this.layer].upgrades.filter(upgrade => Math.floor(upgrade.id / 10) === 1)
         }
         
         layerDataReset(this.layer, keep)
         player[this.layer].upgrades = keptUpgs
+    }
 })
 addLayer("anp", {
     name: "Antiparticles",
@@ -211,7 +213,7 @@ addLayer("anp", {
     },
     requires: new Decimal(50000),
     resource: "Antiparticles",
-    exponent: 0
+    exponent: 0.5,
     type: "normal",
     baseResource: "Strings",
     baseAmount() { return player.S.points },
@@ -259,8 +261,18 @@ addLayer("anp", {
         }
     },
     getSpendCost() {
-        return this.getResourceSpent(this.spendStates[player[this.layer].spendMode])
+        return this.getResourceSpent(this.spendStates[player.anp.spendMode])
     },
+    tabFormat: [
+        "main-display",
+        "blank",
+        ["infobox", "huh"],
+        "prestige-button",
+        "blank",
+        "milestones",
+        "blank",
+        "clickables",
+    ],
     clickables: {
         11: {
             display() {
