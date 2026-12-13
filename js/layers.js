@@ -104,7 +104,7 @@ addLayer("S", {
             },
             effect(x) {
                 const effect = Decimal.pow(1.05, x)
-                if (hasMilestone("anp", 1)) effect = effect.mult(2)
+                if (hasMilestone("anp", 1)) effect = effect.times(2)
                 return effect
             }
         }
@@ -203,13 +203,15 @@ addLayer("anp", {
         spendMode: 0,
         antiprotonSpent: new Decimal(0),
         antineutronSpent: new Decimal(0),
-        antielectronSpent: new Decimal(0)
+        antielectronSpent: new Decimal(0),
+        total: new Decimal(0)
     }},
     layerShown() {
         return hasUpgrade("S", 25) || player[this.layer].unlocked
     },
     requires: new Decimal(50000),
     resource: "Antiparticles",
+    exponent: 0
     type: "normal",
     baseResource: "Strings",
     baseAmount() { return player.S.points },
@@ -260,17 +262,15 @@ addLayer("anp", {
         return this.getResourceSpent(this.spendStates[player[this.layer].spendMode])
     },
     clickables: {
-        rows: 2,
-        cols: 3,
         11: {
             display() {
-                return ["one", "1%", "10%", "100%"][player[this.layer].spendMode]
+                return ["one", "1%", "10%", "100%"][player.anp.spendMode]
             },
             canClick() {
                 return true
             },
             onClick() {
-                player[this.layer].spendMode = (player[this.layer].spendMode + 1) % 4
+                player.anp.spendMode = (player.anp.spendMode + 1) % 4
             },
             style() {
                 return {"min-height": "50px", "width": "80px"}
@@ -281,7 +281,7 @@ addLayer("anp", {
             display() {
                 return `This antiparticle boosts PL.<br>
                 Formula: sqrt(antiparticles spent).<br>
-                Current: x${format(clickableEffect("anp", 21))}
+                Current: x${format(clickableEffect("anp", 21))}<br>
                 About to spend: ${format(layers.anp.getSpendCost())} Antiparticles.`
             },
             canClick() {
@@ -304,7 +304,7 @@ addLayer("anp", {
             display() {
                 return `This antiparticle boosts String gain.<br>
                 Formula: (antiparticles spent)^1.5.<br>
-                Current: x${format(clickableEffect("anp", 22))}
+                Current: x${format(clickableEffect("anp", 22))}<br>
                 About to spend: ${format(layers.anp.getSpendCost())} Antiparticles.`
             },
             canClick() {
@@ -327,7 +327,7 @@ addLayer("anp", {
             display() {
                 return `This antiparticle boosts String Upgrade 15 and 23.<br>
                 Formula: log10(antiparticles spent).<br>
-                Current: x${format(clickableEffect("anp", 23))}
+                Current: x${format(clickableEffect("anp", 23))}<br>
                 About to spend: ${format(layers.anp.getSpendCost())} Antiparticles.`
             },
             canClick() {
@@ -350,7 +350,7 @@ addLayer("anp", {
     infoboxes: {
         huh: {
             title: "Huh, what is this?",
-            description: `You come across something extremely tiny.<br>
+            body: `You come across something extremely tiny.<br>
             But, you <i>recognize</i> it's structure...<br>
             It's the protons, neutrons and electrons you already know.<br>
             <i>But... it's inverted?</i><br>
