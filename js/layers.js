@@ -44,7 +44,7 @@ addLayer("S", {
                 "buyables"
             ],
             unlocked() {
-                if (hasUpgrade("S", 22))) return true
+                if (hasUpgrade("S", 22)) return true
                 else return false
             }
         }
@@ -60,7 +60,7 @@ addLayer("S", {
             `
         },
         help: {
-            titlte: "Some help",
+            title: "Some help",
             body: `
             Suddenly, you came across... something. A "buyable", as they call it.
             <br>
@@ -79,11 +79,11 @@ addLayer("S", {
             display() { return `
                 Connect the strings!<br>
                 Per level, multiply PL by 1.05.<br>
-                Current effect: ${buyableEffect("S", 11)}<br>
+                Current effect: x${format(buyableEffect("S", 11))}<br>
                 Amount bought: ${getBuyableAmount("S", 11)} / 50<br>
-                Cost: ${format(this.cost())}.`},
+                Cost: ${format(this.cost(getBuyableAmount(this.layer, this.id)))}.`},
             canAfford() { 
-                return player[this.layer].points.gte(this.cost()) && getBuyableAmount("S", 11).lt(50)
+                return player[this.layer].points.gte(this.cost())
             },
             buy() {
                 player[this.layer].points = player[this.layer].points.sub(this.cost())
@@ -123,10 +123,10 @@ addLayer("S", {
         15: {
             title: "Maybe it was all a line",
             description: `Strings boosts PL.
-            <i>Formula: sqrt(Strings)<i>.`,
+            <i>Formula: sqrt(Strings)</i>.`,
             cost: new Decimal(15),
             effect() {
-                return player.S.points.sqrt().max(1)
+                return player[this.layer].points.sqrt().max(1)
             },
             effectDisplay() {
                 return "x" + format(upgradeEffect(this.layer, this.id))
