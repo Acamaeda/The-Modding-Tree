@@ -12,8 +12,8 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.1",
-	name: "Release",
+	num: "0.2a",
+	name: "NaN Bug Fix",
 }
 
 let changelog = `<h1>Changelog:</h1>
@@ -27,7 +27,16 @@ let changelog = `<h1>Changelog:</h1>
 	<br>
 	<div style="width: 100%"><h3>v0.1 - Expansion</h3></div>
 	<div style="width: 100%">- Added some more upgrades to String.</div>
-	<div style="width: 100%">- Bumped endgame to 1500 Planck Lengths.</div>`
+	<div style="width: 100%">- Bumped endgame to 1500 Planck Lengths.</div>
+	<br>
+		<div style="width: 100%"><h3>v0.2 - More expansion</h3></div>
+			<div style="width: 100%">- Added even more upgrades to String.</h3></div>
+			<div style="width: 100%">- Added a buyable.</h3></div>
+			<div style="width: 100%">- Endgame: 25000 Planck Lengths.</h3></div>
+		<br>
+		<div style="width: 100%"><h3>v0.2a - There's not even a number?? Really??</h3></div>
+		<div style="width: 100%">- Fixed a bug where String gain can be NaN.</h3></div>
+	`
 
 
 let winText = `Congrats! To be honest, this is very barebones, so stay tuned for more!`
@@ -72,7 +81,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.points.gte(new Decimal("1500"))
+	return player.points.gte(new Decimal("25000"))
 }
 
 
