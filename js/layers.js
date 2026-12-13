@@ -25,13 +25,15 @@ addLayer("S", {
     },
     row: 0,
     hotkeys: [
-        {key: "s", description: "S: Planck Lengths are pretty short. Let's combine them to make Strings!", onPress(){if (canReset(this.layer)) doReset(this.layer)}},
+        {key: "s", description: "s: Reset for Strings.", onPress(){if (canReset(this.layer)) doReset(this.layer)}},
     ],
     tabFormat: {
         "Main": {
             content: [
                 "main-display",
-                ["prestige-button"],
+                "blank",
+                "infoboxes",
+                "prestige-button",
                 "blank",
                 "upgrades"
             ]
@@ -44,6 +46,23 @@ addLayer("S", {
         }
     },
     layerShown(){return true},
+    infoboxes: {
+        start: {
+            title: "A venture into Size...",
+            body: `
+            You wake up in a vast, dark landscape, full of extremely short lines that they call <i>Planck Lengths</i>.
+            <br>
+            But suddenly, you had an <strong>idea</strong>. What if we could <i>combine</i> them to make a String?
+            `
+        },
+        help: {
+            titlte: "Some help",
+            body: `
+            Suddenly, you came across... something. A "buyable", as they call it.
+            <br>
+            It could help you on the venture into Size. Probably harmless?
+            `
+    },
     buyables: {
         11: {
             title: "Connectivity",
