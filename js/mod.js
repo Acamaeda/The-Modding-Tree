@@ -12,8 +12,8 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.2a",
-	name: "NaN Bug Fix",
+	num: "1.0",
+	name: "Antiparticles",
 }
 
 let changelog = `<h1>Changelog:</h1>
