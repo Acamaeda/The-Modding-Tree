@@ -155,7 +155,7 @@ addLayer("S", {
             <i>Formula: log10(sqrt(PL)).</i>`,
             cost: new Decimal(1250),
             effect() {
-                return player.points.sqrt().log10().max(1)
+                return player.points.sqrt().max(1).log10()
             },
             effectDisplay() {
                 return "x" + format(upgradeEffect(this.layer, this.id))
