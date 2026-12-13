@@ -68,6 +68,8 @@ function getPointGen() {
 	if (hasUpgrade("S", 22)) gain = gain.times(6.9)
 	if (hasUpgrade("S", 25)) gain = gain.times(2)
 	if (getBuyableAmount("S", 11).gt(0)) gain = gain.times(buyableEffect("S", 11))
+	if (player.anp) gain = gain.times(clickableEffect("anp", 21))
+	if (hasMilestone("anp", 0)) gain = gain.times(3)
 	return gain
 }
 
