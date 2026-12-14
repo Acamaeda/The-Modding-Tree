@@ -12,8 +12,8 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "1.0",
-	name: "Antiparticles",
+	num: "1.1",
+	name: "Too Much Upgrades",
 }
 
 let changelog = `<h1>Changelog:</h1>
@@ -40,6 +40,10 @@ let changelog = `<h1>Changelog:</h1>
 		<div style="width: 100%"><h3>v1.0 - Antiparticles</h3></div>
 		<div style="width: 100%">- Added Antiparticles.</h3></div>
 		<div style="width: 100%">- Endgame: 1 million Planck Lengths, and 25 total Antiparticles.</h3></div>
+		<br>
+		<div style="width: 100%"><h3>v1.1 - How much upgrades do you need?!</h3></div>
+		<div style="width: 100%">- Added lots of upgrades, challenges and a buyable.</h3></div>
+		<div style="width: 100%">- Endgame: 1e15 Planck Lengths and 7500 total Antiparticles.</h3></div>
 	`
 // comment here (from 1.0)
 
@@ -87,7 +91,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.points.gte(new Decimal("1e6")) && player.anp.total.gte(25)
+	return player.points.gte(new Decimal("1e15")) && player.anp.total.gte(7500)
 }
 
 
