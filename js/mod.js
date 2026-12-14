@@ -80,6 +80,7 @@ function getPointGen() {
 	gain = gain.times(clickableEffect("anp", 21))
 	if (hasMilestone("anp", 0)) gain = gain.times(3)
 	if (hasUpgrade("anp", 11)) gain = gain.times(2)
+	if (hasUpgrade("anp", 14)) gain = gain.times(4.5)
 	if (inChallenge("S", 11)) gain = gain.sqrt()
 	return gain
 }
