@@ -68,6 +68,7 @@ function getPointGen() {
 		return new Decimal(0)
 
 	let gain = new Decimal(1)
+	if (hasUpgrade("anp", 12)) gain = gain.add(2)
 	if (hasUpgrade('S', 11)) gain = gain.times(2)
  if (hasUpgrade('S', 12)) gain = gain.times(1.5)
 	if (hasUpgrade("S", 13)) gain = gain.times(3)
@@ -76,8 +77,9 @@ function getPointGen() {
 	if (hasUpgrade("S", 22)) gain = gain.times(6.9)
 	if (hasUpgrade("S", 25)) gain = gain.times(2)
 	if (getBuyableAmount("S", 11).gt(0)) gain = gain.times(buyableEffect("S", 11))
-	if (player.anp) gain = gain.times(clickableEffect("anp", 21))
+	gain = gain.times(clickableEffect("anp", 21))
 	if (hasMilestone("anp", 0)) gain = gain.times(3)
+	if (hasUpgrade("anp", 11)) gain = gain.times(2)
 	if (inChallenge("S", 11)) gain = gain.sqrt()
 	return gain
 }
