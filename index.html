@@ -42,8 +42,9 @@ if (window.location.search.includes('debug')) {
     script.src = "https://cdn.jsdelivr.net/npm/eruda"
     script.onload = () => {
 					eruda.init()
-					eruda.position({x: 30, y: 30})
+					eruda.position({x: 20, y: 20})
 				}
+				script.onerror = () => alert("Something went wrong!")
     document.body.appendChild(script)
 }
 </script>
