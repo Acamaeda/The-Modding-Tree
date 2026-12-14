@@ -143,7 +143,8 @@ addLayer("S", {
                 return `
                 A practical buyable.<br>
                 Per level, multiply Strings by 1.25 and Antiparticles by 1.1.<br>
-                Current effect: x${format(buyableEffect("S", 11))}<br>
+                Current String effect: x${format(buyableEffect("S", 12).StringEffect)}<br>
+                Current Antiparticle effect: x${format(buyableEffect("S", 12).AntiparticleEffect)}<br>
                 Amount bought: ${amount} / 25<br>
                 Cost: ${format(this.cost(amount))}.`},
             canAfford() { 
@@ -162,8 +163,8 @@ addLayer("S", {
                 let StringEff = Decimal.pow(1.25, x)
                 let AntiparticleEff = Decimal.pow(1.1, x)
                 return {
-                    StringEff,
-                    AntiparticleEff
+                    StringEffect: StringEff,
+                    AntiparticleEffect: AntiparticleEff
                 }
             }
         }
@@ -385,7 +386,7 @@ addLayer("anp", {
     getSpendCost() {
         return this.getResourceSpent(this.spendStates[player.anp.spendMode])
     },
-    tabFormat: [
+    tabFormat: {
         "Main": {
             content: [
                 "main-display",
@@ -405,7 +406,7 @@ addLayer("anp", {
                 "upgrades"
             ]
         }
-    ],
+    },
     clickables: {
         11: {
             display() {
@@ -442,7 +443,7 @@ addLayer("anp", {
             },
             effect() {
                 let effect = player.anp.antiprotonSpent.add(1).pow(0.5)
-                return hasUpgrade("anp", 11) ? effect.times(1.5) : effect
+                return hasUpgrade("anp", 11) ? effect.times(1.25) : effect
             }
         },
         22: {
@@ -465,7 +466,8 @@ addLayer("anp", {
                 }
             },
             effect() {
-                return player.anp.antineutronSpent.pow(1.5).max(1)
+                let effect = player.anp.antineutronSpent.pow(1.5).max(1)
+                return hasUpgrade("anp", 13) ? effect.times(1.5) : effect
             }
         },
         23: {
@@ -488,7 +490,8 @@ addLayer("anp", {
                 }
             },
             effect() {
-                return player.anp.antielectronSpent.max(1).log10().max(1)
+                let effect = player.anp.antielectronSpent.max(1).log10().max(1)
+                return hasUpgrade("anp", 14) ? effect.times(1.75) : effect
             }
         }
     },
@@ -509,7 +512,7 @@ addLayer("anp", {
             description: "x2 String and PL gain. x1.25 the effect of Antiproton.",
             cost: new Decimal(100),
             unlocked() {
-                if (hasChallenge("S", 11) return true
+                if (hasChallenge("S", 11)) return true
                 else return false
             }
         },
@@ -518,7 +521,7 @@ addLayer("anp", {
             description: "x1.75 Antiparticle gain, and add 2 to the base gain of PL.",
             cost: new Decimal(150),
             unlocked() {
-                if (hasChallenge("S", 11) return true
+                if (hasChallenge("S", 11)) return true
                 else return false
             }
         },
@@ -527,7 +530,7 @@ addLayer("anp", {
             description: "x1.5 Antineutron's effect.",
             cost: new Decimal(400),
             unlocked() {
-                if (hasChallenge("S", 11) return true
+                if (hasChallenge("S", 11)) return true
                 else return false
             }
         },
@@ -536,7 +539,7 @@ addLayer("anp", {
             description: "x1.75 Antielectron's effect, and x4.5 PL.",
             cost: new Decimal(1000),
             unlocked() {
-                if (hasChallenge("S", 11) return true
+                if (hasChallenge("S", 11)) return true
                 else return false
             }
         },
@@ -545,7 +548,7 @@ addLayer("anp", {
             description: "Unlock a second buyable for String.",
             cost: new Decimal(2500),
             unlocked() {
-                if (hasChallenge("S", 11) return true
+                if (hasChallenge("S", 11)) return true
                 else return false
             }
         }

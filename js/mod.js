@@ -30,20 +30,20 @@ let changelog = `<h1>Changelog:</h1>
 	<div style="width: 100%">- Bumped endgame to 1500 Planck Lengths.</div>
 	<br>
 		<div style="width: 100%"><h3>v0.2 - More expansion</h3></div>
-			<div style="width: 100%">- Added even more upgrades to String.</h3></div>
-			<div style="width: 100%">- Added a buyable.</h3></div>
-			<div style="width: 100%">- Endgame: 25000 Planck Lengths.</h3></div>
+			<div style="width: 100%">- Added even more upgrades to String.</div>
+			<div style="width: 100%">- Added a buyable.</div>
+			<div style="width: 100%">- Endgame: 25000 Planck Lengths.</div>
 		<br>
 		<div style="width: 100%"><h3>v0.2a - There's not even a number?? Really??</h3></div>
-		<div style="width: 100%">- Fixed a bug where String gain can be NaN.</h3></div>
+		<div style="width: 100%">- Fixed a bug where String gain can be NaN.</div>
 		<br>
 		<div style="width: 100%"><h3>v1.0 - Antiparticles</h3></div>
-		<div style="width: 100%">- Added Antiparticles.</h3></div>
-		<div style="width: 100%">- Endgame: 1 million Planck Lengths, and 25 total Antiparticles.</h3></div>
+		<div style="width: 100%">- Added Antiparticles.</div>
+		<div style="width: 100%">- Endgame: 1 million Planck Lengths, and 25 total Antiparticles.</div>
 		<br>
 		<div style="width: 100%"><h3>v1.1 - How much upgrades do you need?!</h3></div>
-		<div style="width: 100%">- Added lots of upgrades, challenges and a buyable.</h3></div>
-		<div style="width: 100%">- Endgame: 1e15 Planck Lengths and 7500 total Antiparticles.</h3></div>
+		<div style="width: 100%">- Added lots of upgrades, challenges and a buyable.</div>
+		<div style="width: 100%">- Endgame: 1e15 Planck Lengths and 7500 total Antiparticles.</div>
 	`
 // comment here (from 1.0)
 
@@ -70,10 +70,10 @@ function getPointGen() {
 	let gain = new Decimal(1)
 	// Strings
 	if (hasUpgrade("anp", 12)) gain = gain.add(2)
-	if (hasUpgrade('S', 11)) gain = gain.times(2)
- if (hasUpgrade('S', 12)) gain = gain.times(1.5)
+	if (hasUpgrade("S", 11)) gain = gain.times(2)
+	if (hasUpgrade("S", 12)) gain = gain.times(1.5)
 	if (hasUpgrade("S", 13)) gain = gain.times(3)
-	if (hasUpgrade("S", 15)) gain = gain.times(upgradeEffect('S', 15))
+	if (hasUpgrade("S", 15)) gain = gain.times(upgradeEffect("S", 15))
 	if (hasUpgrade("S", 21)) gain = gain.times(2)
 	if (hasUpgrade("S", 22)) gain = gain.times(6.9)
 	if (hasUpgrade("S", 25)) gain = gain.times(2)
