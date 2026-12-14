@@ -22,6 +22,7 @@ addLayer("S", {
         if (hasUpgrade("S", 24)) mult = mult.times(1.75)
         mult = mult.times(clickableEffect("anp", 22))
         if (hasMilestone("anp", 0)) mult = mult.times(3)
+        mult = mult.times(buyableEffect("S", 12).StringEffect)
         return mult
     },
     gainExp() {
@@ -29,9 +30,6 @@ addLayer("S", {
         return expo
     },
     row: 0,
-    hotkeys: [
-        {key: "s", description: "s: Reset for Strings.", onPress(){if (canReset(this.layer)) doReset(this.layer)}},
-    ],
     tabFormat: {
         "Main": {
             content: [
@@ -79,6 +77,21 @@ addLayer("S", {
             }
         }
     },
+    challenges: {
+        11: {
+            name: "Annihilation",
+            challengeDescription: "Square root PL.",
+            goalDescription: "Gather 10 thousand PL and 250 Strings.",
+            rewardDescription: "Completing this challenge shall give you your Antiparticle upgrades.",
+            canComplete() {
+                return player.points.gte(10000) && player.S.points.gte(250)
+            },
+            unlocked() {
+                if (hasUpgrade("S", 33)) return true
+                else return false
+            }
+        }
+    },
     buyables: {
         11: {
             title: "Connectivity",
@@ -107,6 +120,38 @@ addLayer("S", {
                 let effect = Decimal.pow(1.05, x)
                 if (hasMilestone("anp", 1)) effect = effect.times(2)
                 return effect
+            }
+        },
+        12: {
+            title: "Practicality",
+            cost(x) { return new Decimal("1e14").mul(Decimal.pow(1.1, x)) },
+            display() { 
+                const amount = getBuyableAmount("S", 12)
+                return `
+                A practical buyable.<br>
+                Per level, multiply Strings by 1.25 and Antiparticles by 1.1.<br>
+                Current effect: x${format(buyableEffect("S", 11))}<br>
+                Amount bought: ${amount} / 25<br>
+                Cost: ${format(this.cost(amount))}.`},
+            canAfford() { 
+                return player[this.layer].points.gte(this.cost(getBuyableAmount(this.layer, this.id)))
+            },
+            buy() {
+                player[this.layer].points = player[this.layer].points.sub(this.cost(getBuyableAmount(this.layer, this.id)))
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            purchaseLimit: 25,
+            unlocked() {
+                if (hasUpgrade("anp", 15)) return true
+                else return false
+            },
+            effect(x) {
+                let StringEff = Decimal.pow(1.25, x)
+                let AntiparticleEff = Decimal.pow(1.1, x)
+                return {
+                    StringEff,
+                    AntiparticleEff
+                }
             }
         }
     },
@@ -164,7 +209,6 @@ addLayer("S", {
             cost: new Decimal(1250),
             effect() {
                 let effect = player.points.sqrt().max(1).log10().max(1)
-                if (clickableEffect("anp", 23)) effect = effect.times(clickableEffect("anp", 23))
                 return effect
             },
             effectDisplay() {
@@ -180,7 +224,58 @@ addLayer("S", {
             title: "Connected",
             description: "Double PL.",
             cost: new Decimal(12500)
-        }
+        },
+        31: {
+            title: "Strings, all strings",
+            description: "x1.5 Strings",
+            cost: new Decimal("1e6"),
+            unlocked() {
+                if (hasMilestone("anp", 3)) return true
+                else return false
+            }
+        },
+        32: {
+            title: "Abundance",
+            description: "PL boosts itself.<br><i>Formula: log10(sqrt(PL)^1.25).",
+            cost: new Decimal("2.5e6"),
+            unlocked() {
+                if (hasMilestone("anp", 3)) return true
+                else return false
+            },
+            effect() {
+                return Decimal.pow(player.points.sqrt().max(1), 1.25).log10()
+            },
+            effectDisplay() {
+                return "x" + format(upgradeEffect("S", 32))
+            }
+        },
+        33: {
+            title: "Irreversible",
+            description: "Unlock a String challenge.",
+            cost: new Decimal("2e8"),
+            unlocked() {
+                if (hasMilestone("anp", 3)) return true
+                else return false
+            }
+        },
+        34: {
+            title: "Bloom",
+            description: "Double Antiparticle gain.",
+            cost: new Decimal("1e10"),
+            unlocked() {
+                if (hasMilestone("anp", 3)) return true
+                else return false
+            }
+        },
+        35: {
+            title: "Limitless",
+            description: "Triple Strings gain.",
+            cost: new Decimal("1e12"),
+            unlocked() {
+                if (hasMilestone("anp", 3)) return true
+                else return false
+            }
+        },
     },
     doReset(resettingLayer) {
         if (layers[resettingLayer].row <= this.row) return
@@ -217,6 +312,11 @@ addLayer("anp", {
     type: "normal",
     baseResource: "Strings",
     baseAmount() { return player.S.points },
+    gainMult() {
+        let mult = new Decimal(1)
+        mult = mult.times(buyableEffect("S", 12).AntiparticleEffect)
+        return mult
+    },
     milestones: {
         0: {
             requirementDescription: "1 total Antiparticle",
@@ -237,6 +337,13 @@ addLayer("anp", {
             effectDescription: "Keep the first 5 String upgrades on reset.",
             done() {
                 return player[this.layer].total.gte(10)
+            }
+        },
+        3: {
+            requirementDescription: "25 total Antiparticles",
+            effectDescription: "Unlock more String upgrades.",
+            done() {
+                return player[this.layer].total.gte(25)
             }
         }
     },
@@ -264,14 +371,25 @@ addLayer("anp", {
         return this.getResourceSpent(this.spendStates[player.anp.spendMode])
     },
     tabFormat: [
-        "main-display",
-        "blank",
-        ["infobox", "huh"],
-        "prestige-button",
-        "blank",
-        "milestones",
-        "blank",
-        "clickables",
+        "Main": {
+            content: [
+                "main-display",
+                "blank",
+                ["infobox", "huh"],
+                "prestige-button",
+                "blank",
+                "milestones",
+                "blank",
+                "clickables",
+            ]
+        },
+        "Upgrades": {
+            content: [
+                "main-display",
+                "prestige-button",
+                "upgrades"
+            ]
+        }
     ],
     clickables: {
         11: {
@@ -308,7 +426,8 @@ addLayer("anp", {
                 }
             },
             effect() {
-                return player.anp.antiprotonSpent.add(1).pow(0.5)
+                let effect = player.anp.antiprotonSpent.add(1).pow(0.5)
+                return hasUpgrade("anp", 11) ? effect.times(1.5) : effect
             }
         },
         22: {
@@ -367,6 +486,53 @@ addLayer("anp", {
             It's the protons, neutrons and electrons you already know.<br>
             <i>But... it's inverted?</i><br>
             You decide to <strong>utilize</strong> the power of those particles.`
+        }
+    },
+    upgrades: {
+        11: {
+            title: "Nonetheless, a good upgrade",
+            description: "x2 String and PL gain. x1.25 the effect of Antiproton.",
+            cost: new Decimal(100),
+            unlocked() {
+                if (hasChallenge("S", 11) return true
+                else return false
+            }
+        },
+        12: {
+            title: "Tainted",
+            description: "x1.75 Antiparticle gain, and add 2 to the base gain of Strings.",
+            cost: new Decimal(150),
+            unlocked() {
+                if (hasChallenge("S", 11) return true
+                else return false
+            }
+        },
+        13: {
+            title: "Hey! This isn't a generic upgr--",
+            description: "x1.5 Antineutron's effect.",
+            cost: new Decimal(400),
+            unlocked() {
+                if (hasChallenge("S", 11) return true
+                else return false
+            }
+        },
+        14: {
+            title: "Antiantigood",
+            description: "x1.75 Antielectron's effect, and x4.5 PL.",
+            cost: new Decimal(1000),
+            unlocked() {
+                if (hasChallenge("S", 11) return true
+                else return false
+            }
+        },
+        15: {
+            title: "Finally!",
+            description: "Unlock a second buyable for String.",
+            cost: new Decimal(2500),
+            unlocked() {
+                if (hasChallenge("S", 11) return true
+                else return false
+            }
         }
     }
 })
