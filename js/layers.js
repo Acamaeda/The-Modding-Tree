@@ -20,6 +20,8 @@ addLayer("S", {
         if (hasUpgrade("S", 21)) mult = mult.times(3)
         if (hasUpgrade("S", 23)) mult = mult.times(upgradeEffect("S", 23))
         if (hasUpgrade("S", 24)) mult = mult.times(1.75)
+        if (hasUpgrade("S", 31)) mult = mult.times(1.5)
+        if (hasUpgrade("S", 35)) mult = mult.times(3)
         if (hasMilestone("anp", 0)) mult = mult.times(3)
         if (hasUpgrade("anp", 11)) mult = mult.times(2)
         mult = mult.times(clickableEffect("anp", 22))
@@ -325,6 +327,7 @@ addLayer("anp", {
     baseAmount() { return player.S.points },
     gainMult() {
         let mult = new Decimal(1)
+        if (hasUpgrade("S", 34)) mult = mult.times(2)
         if (hasUpgrade("anp", 12)) mult = mult.times(1.75)
         mult = mult.times(buyableEffect("S", 12).AntiparticleEffect)
         return mult
