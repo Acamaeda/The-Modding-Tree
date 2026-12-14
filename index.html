@@ -37,13 +37,16 @@
 	
 	
 	<script>
-	if (window.location.search.includes('console')) {
+if (window.location.search.includes('debug')) {
     const script = document.createElement('script')
-    script.src = "https://jsdelivr.net"
-    script.onload = () => eruda.init()
+    script.src = "https://cdn.jsdelivr.net/npm/eruda"
+    script.onload = () => {
+					eruda.init()
+					eruda.position({x: 30, y: 30})
+				}
     document.body.appendChild(script)
-	}
-	</script>
+}
+</script>
 
 </head>
 
