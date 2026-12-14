@@ -20,8 +20,9 @@ addLayer("S", {
         if (hasUpgrade("S", 21)) mult = mult.times(3)
         if (hasUpgrade("S", 23)) mult = mult.times(upgradeEffect("S", 23))
         if (hasUpgrade("S", 24)) mult = mult.times(1.75)
-        mult = mult.times(clickableEffect("anp", 22))
         if (hasMilestone("anp", 0)) mult = mult.times(3)
+        if (hasUpgrade("anp", 11)) mult = mult.times(2)
+        mult = mult.times(clickableEffect("anp", 22))
         mult = mult.times(buyableEffect("S", 12).StringEffect)
         return mult
     },
@@ -50,6 +51,16 @@ addLayer("S", {
             ],
             unlocked() {
                 if (hasUpgrade("S", 22)) return true
+                else return false
+            }
+        },
+        "Challenges": {
+            content: [
+                "main-display",
+                "challenges"
+            ],
+            unlocked() {
+                if (hasUpgrade("S", 33)) return true
                 else return false
             }
         }
@@ -314,6 +325,7 @@ addLayer("anp", {
     baseAmount() { return player.S.points },
     gainMult() {
         let mult = new Decimal(1)
+        if (hasUpgrade("anp", 12)) mult = mult.times(1.75)
         mult = mult.times(buyableEffect("S", 12).AntiparticleEffect)
         return mult
     },
@@ -500,7 +512,7 @@ addLayer("anp", {
         },
         12: {
             title: "Tainted",
-            description: "x1.75 Antiparticle gain, and add 2 to the base gain of Strings.",
+            description: "x1.75 Antiparticle gain, and add 2 to the base gain of PL.",
             cost: new Decimal(150),
             unlocked() {
                 if (hasChallenge("S", 11) return true
