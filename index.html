@@ -34,6 +34,14 @@
 	<script src="js/utils/options.js"></script>
 	<script src="js/utils/save.js"></script>
 	<script src="js/utils/themes.js"></script>
+	
+	<script src="eruda.js"></script>
+	<script>
+		if (window.location.search.includes('debug') || window.location.hash.includes('debug')) {
+			eruda.init()
+			eruda.position({ x: 20, y: 20 })
+		}
+	</script>
 </head>
 
 
@@ -135,11 +143,4 @@
 		<div class = "bg2" v-bind:style = "tmp.backgroundStyle"></div>
 
 	</div>
-	<script src="eruda.js"></script>
-	<script>
-		if (window.location.search.includes('debug') || window.location.hash.includes('debug')) {
-			eruda.init()
-			eruda.position({ x: 20, y: 20 })
-		}
-	</script>
 </body>
