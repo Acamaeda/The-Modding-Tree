@@ -135,18 +135,11 @@
 		<div class = "bg2" v-bind:style = "tmp.backgroundStyle"></div>
 
 	</div>
-		<script>
-if (window.location.search.includes('debug')) {
-	alert("Check passed.")
-    const script = document.createElement('script')
-    script.src = "https://cdn.jsdelivr.net/npm/eruda"
-    script.onload = () => {
-					eruda.init()
-					eruda.position({x: 20, y: 20})
-					alert("Eruda initiated.")
-				}
-				script.onerror = () => alert("Something went wrong!")
-    document.body.appendChild(script)
-}
-</script>
+	<script src="eruda.js"></script>
+	<script>
+		if (window.location.search.includes('debug') || window.location.hash.includes('debug')) {
+			eruda.init()
+			eruda.position({ x: 20, y: 20 })
+		}
+	</script>
 </body>
