@@ -86,9 +86,7 @@ function getPointGen() {
 	if (hasUpgrade("anp", 14)) gain = gain.times(4.5)
 	// String Challenges
 	if (inChallenge("S", 11)) gain = gain.sqrt()
-	// Keep Decimal addition from swallowing PL gain when the total gets very large.
-	let precisionFloor = player.points.times(player.points.log10().max(1).times("1e-15").max("1e-12"))
-	return gain.max(precisionFloor)
+	return gain
 }
 
 // You can add non-layer related variables that should to into "player" and be saved here, along with default values
