@@ -35,12 +35,19 @@
 	<script src="js/utils/save.js"></script>
 	<script src="js/utils/themes.js"></script>
 	
-	<script src="eruda.js" defer></script>
-	<script defer>
-		alert("Temporary - if this alert appeared then the script fired!")
+	<script src="https://cdn.jsdelivr.net/npm/eruda"></script>
+	<script>
 		if (window.location.search.includes('debug') || window.location.hash.includes('debug')) {
-			window.addEventListener("DOMContentLoaded", () => {
-				eruda.init()
+			const initEruda = () => {
+				if (typeof eruda !== "undefined") {
+					eruda.init()
+				}
+			}
+
+			if (document.readyState === "loading") {
+				document.addEventListener("DOMContentLoaded", initEruda, { once: true })
+			} else {
+				initEruda()
 			}
 		}
 	</script>
