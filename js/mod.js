@@ -2,7 +2,7 @@ let modInfo = {
 	name: "The Long Tree",
 	author: "Liminal (as TL2)",
 	pointsName: "Planck Lengths",
-	modFiles: ["layers.js", "tree.js"],
+	modFiles: ["S.js", "anp.js", "tree.js"],
 
 	discordName: "",
 	discordLink: "",
