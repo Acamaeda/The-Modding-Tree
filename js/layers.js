@@ -257,7 +257,7 @@ addLayer("S", {
                 else return false
             },
             effect() {
-                return Decimal.pow(player.points.sqrt().max(1), 1.25).log10()
+                return Decimal.pow(player.points.sqrt().max(1), 1.25).log10().max(1)
             },
             effectDisplay() {
                 return "x" + format(upgradeEffect("S", 32))
