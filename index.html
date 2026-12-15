@@ -39,8 +39,9 @@
 	<script defer>
 		alert("Temporary - if this alert appeared then the script fired!")
 		if (window.location.search.includes('debug') || window.location.hash.includes('debug')) {
-			eruda.init()
-			alert("Temporary - if this alert appeared then Eruda initialized!")
+			window.addEventListener("DOMContentLoaded", () => {
+				eruda.init()
+			}
 		}
 	</script>
 </head>
