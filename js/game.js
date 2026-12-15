@@ -343,7 +343,13 @@ function gameLoop(diff) {
 			diff = limit
 	}
 	addTime(diff)
-	player.points = player.points.add(tmp.pointGen.times(diff)).max(0)
+	let pointGain = tmp.pointGen.times(diff)
+	let nextPoints = player.points.add(pointGain)
+	if (pointGain.gt(0) && nextPoints.eq(player.points)) {
+		let precisionFloor = player.points.times("1e-12")
+		nextPoints = player.points.add(precisionFloor)
+	}
+	player.points = nextPoints.max(0)
 
 	for (let x = 0; x <= maxRow; x++){
 		for (item in TREE_LAYERS[x]) {
