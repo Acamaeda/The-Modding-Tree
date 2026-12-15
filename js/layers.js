@@ -52,13 +52,15 @@ addLayer("S", {
                 "buyables"
             ],
             unlocked() {
-                if (hasUpgrade("S", 22)) return true
+                if (hasUpgrade("S", 22) || tmp[this.layer].tabFormat["Buyables"].unlocked) return true
                 else return false
             }
         },
         "Challenges": {
             content: [
                 "main-display",
+                ["infobox", "finally"],
+                ["infobox", "empowered"],
                 "challenges"
             ],
             unlocked() {
@@ -83,9 +85,26 @@ addLayer("S", {
             Suddenly, you came across... something. A "buyable", as they call it.
             <br>
             It could help you on the venture into Size. Probably harmless?
+            `
+        },
+        finally: {
+            title: "Finally, a challenge!",
+            body: `
+            You come across a wall made of Strings, with text engraved on it. <i>Honestly, I don't know why.</i><br>
+            It says: <i>Infront of you is a challenge. Complete it and <strong>you shall get a reward.</strong></i><br>
+            You're... <i>ecstatic</i>. You haven't seen a challenge being given to you now that you have a job, and everything in it was easy.<br>
+            <i>But why did you get shrunken down to... <strong>here?</strong></i><br>
+            You decide to try the challenge.
+            `
+        },
+        empowered: {
+            title: "I feel empowered!",
+            body: `
+            After completing the challenge, you feel something.<br>
+            Something that was <i>waiting for you</i> after you completed it...
             `,
             unlocked() {
-                if (hasUpgrade("S", 22)) return true
+                if (hasChallenge("S", 11)) return true
                 else return false
             }
         }
@@ -102,6 +121,9 @@ addLayer("S", {
             unlocked() {
                 if (hasUpgrade("S", 33)) return true
                 else return false
+            },
+            onEnter() {
+                layerDataReset("S")
             }
         }
     },
@@ -361,6 +383,16 @@ addLayer("anp", {
             done() {
                 return player[this.layer].total.gte(25)
             }
+        },
+        4: {
+            requirementDescription: "12500 total Antiparticles",
+            effectDescription: "Unlock a new layer.",
+            done() {
+                return player[this.layer].total.gte(12500)
+            },
+            unlocked() {
+                return player[this.layer].total.gte(8500) || hasMilestone("anp", 4)
+            }
         }
     },
     spendStates: ["one", "1%", "10%", "100%"],
@@ -450,7 +482,7 @@ addLayer("anp", {
             title: "Antineutron",
             display() {
                 return `This antiparticle boosts String gain.<br>
-                Formula: (antiparticles spent)^1.5.<br>
+                Formula: (antiparticles spent)^1.25.<br>
                 Current: x${format(clickableEffect("anp", 22))}<br>
                 About to spend: ${format(layers.anp.getSpendCost())} Antiparticles.`
             },
@@ -466,7 +498,7 @@ addLayer("anp", {
                 }
             },
             effect() {
-                let effect = player.anp.antineutronSpent.pow(1.5).max(1)
+                let effect = player.anp.antineutronSpent.pow(1.25).max(1)
                 return hasUpgrade("anp", 13) ? effect.times(1.5) : effect
             }
         },
