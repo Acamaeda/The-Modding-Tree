@@ -1,7 +1,7 @@
 addLayer("anp", {
     name: "Antiparticles",
     "symbol": "anp",
-    branches: ["grv"]
+    branches: ["grv"],
     row: 1,
     startData() { return {
         unlocked: false,
