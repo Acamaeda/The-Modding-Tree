@@ -52,7 +52,7 @@ addLayer("S", {
                 "buyables"
             ],
             unlocked() {
-                if (hasUpgrade("S", 22) || tmp[this.layer].tabFormat["Buyables"].unlocked) return true
+                if (hasUpgrade("S", 22)) return true
                 else return false
             }
         },
