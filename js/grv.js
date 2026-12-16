@@ -1,3 +1,31 @@
 addLayer("grv", {
-  
+  name: "Gravitrons",
+  resource: "Gravitrons",
+  row: 1,
+  position: 1,
+  startData() { return {
+    unlocked: false,
+    points: new Decimal(0)
+  }},
+  baseResource: "Antiparticles",
+  type: "static",
+  exponent: 0.66,
+  layerShown() {
+    return hasMilestone("anp", 4)
+  },
+  requires: new Decimal(25000),
+  gainMult() {
+    let mult = new Decimal(1)
+    return mult
+  },
+  infoboxes: {
+    quantum: {
+      title: "Wait, quantum mechanics?",
+      body: `You come across a particle. They say it <i>holds gravity together.</i><br>
+      But, you think: <i>it's just hypothetical, right?</i><br>
+      <i>But you see it. That particle.</i><br>
+      You decide to utilize the power of the particle. However it says it cannot be utilized more than <i>once</i> per Gravitron.
+      <strong>Unless if <i>you can find a way to siphon multiple at once?</i></strong>`
+    }
+  }
 })
