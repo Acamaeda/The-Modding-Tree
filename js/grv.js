@@ -8,6 +8,7 @@ addLayer("grv", {
     points: new Decimal(0)
   }},
   baseResource: "Antiparticles",
+  baseAmount() { return player.anp.points },
   type: "static",
   exponent: 0.66,
   layerShown() {
