@@ -65,7 +65,7 @@ addLayer("S", {
                 "challenges"
             ],
             unlocked() {
-                if (hasUpgrade("S", 33) || layers["S"].challenges[11].unlocked()) return true
+                if (hasUpgrade("S", 33)) return true
                 else return false
             }
         }
@@ -120,8 +120,11 @@ addLayer("S", {
                 return player.points.gte(10000) && player.S.points.gte(250)
             },
             unlocked() {
-                if (hasUpgrade("S", 33) || layers["S"].challenges[11].unlocked()) return true
+                if (hasUpgrade("S", 33)) return true
                 else return false
+            },
+            onEnter() {
+                layerDataReset("S")
             }
         }
     },
