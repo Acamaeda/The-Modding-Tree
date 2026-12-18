@@ -55,8 +55,16 @@
 									<button id="MaxOutUpgrades" style="padding: 8px">Max out upgrades!</button>
 								</div>
 							`);
-							$el.find('#UnlockAntiparticles').on('click', () => player.anp.unlocked = true);
-							$el.find('#UnlockGravitrons').on('click', () => player.grv.unlocked = true);
+							$el.find('#UnlockAntiparticles').on('click', () => {
+								player.anp.unlocked = true
+								player.S.points = 50000
+							});
+							$el.find('#UnlockGravitrons').on('click', () => {
+								player.grv.unlocked = true
+								player["anp"].milestones.push([0, 1, 2, 3, 4, 5])
+								player["anp"].milestones = [...player["anp"].milestones]
+								player.anp.points = 32500
+							});
 							$el.find('#MaxOutUpgrades').on('click', () => {
 								for (let layer in layers) {
 									if (layers[layer].upgrades) {
