@@ -78,12 +78,14 @@ function getPointGen() {
 	if (hasUpgrade("S", 22)) gain = gain.times(6.9)
 	if (hasUpgrade("S", 25)) gain = gain.times(2)
 	if (hasUpgrade("S", 32)) gain = gain.times(upgradeEffect("S", 32))
-	if (getBuyableAmount("S", 11).gt(0)) gain = gain.times(buyableEffect("S", 11))
+	gain = gain.times(buyableEffect("S", 11))
 	// Antiparticles
 	gain = gain.times(clickableEffect("anp", 21))
 	if (hasMilestone("anp", 0)) gain = gain.times(3)
 	if (hasUpgrade("anp", 11)) gain = gain.times(2)
 	if (hasUpgrade("anp", 14)) gain = gain.times(4.5)
+	// Gravitrons
+	if (hasMilestone("grv", 0)) gain = gain.times(4)
 	// String Challenges
 	if (inChallenge("S", 11)) gain = gain.sqrt()
 	return gain
