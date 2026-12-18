@@ -34,10 +34,13 @@
 	<script src="js/utils/options.js"></script>
 	<script src="js/utils/save.js"></script>
 	<script src="js/utils/themes.js"></script>
-	
-	<script src="https://cdn.jsdelivr.net/npm/eruda"></script>
+
+	<script>const debugMode =
+  new URLSearchParams(window.location.search).has("debug") ||
+  window.location.hash === "#debug"</script>
+	<script v-if="debugMode" src="https://cdn.jsdelivr.net/npm/eruda"></script>
 	<script>
-		if (window.location.search.includes('debug') || window.location.hash.includes('debug')) {
+		if (debugMode) {
 			const initEruda = () => {
 				if (typeof eruda !== "undefined") {
 					eruda.init();
@@ -58,7 +61,7 @@
 								for (let layer in layers) {
 									if (layers[layer].upgrades) {
 										for (let id in layers[layer].upgrades) {
-											if (!isNaN(id) && !hasUpgrade(layer, id)) {
+											if (!isNaN(id) && !tmp[layer].deactivated && !hasUpgrade(layer, id)) {
 												player[layer].upgrades.push(Number(id));
 											}
 										}
@@ -81,11 +84,18 @@
 					throw new TypeError("Eruda did not initialize.");
 				}
 			};
-
+			const check = () => {
+				if (!player || !layers) {
+					setTimeout(check, 50)
+					return
+				}
+				initEruda()
+			}
+				
 			if (document.readyState === "loading") {
-				document.addEventListener("DOMContentLoaded", initEruda, { once: true });
+				document.addEventListener("DOMContentLoaded", check, { once: true });
 			} else {
-				initEruda();
+				check()
 			}
 		}
 	</script>
