@@ -24,6 +24,7 @@ addLayer("S", {
         if (hasUpgrade("S", 35)) mult = mult.times(3)
         if (hasMilestone("anp", 0)) mult = mult.times(3)
         if (hasUpgrade("anp", 11)) mult = mult.times(2)
+        if (hasMilestone("grv", 0)) mult = mult.times(3)
         mult = mult.times(clickableEffect("anp", 22))
         mult = mult.times(buyableEffect("S", 12).StringEffect)
         return mult
