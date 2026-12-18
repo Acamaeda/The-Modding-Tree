@@ -25,6 +25,7 @@ addLayer("anp", {
         let mult = new Decimal(1)
         if (hasUpgrade("S", 34)) mult = mult.times(2)
         if (hasUpgrade("anp", 12)) mult = mult.times(1.75)
+        if (hasMilestone("grv", 0)) mult = mult.times(1.25)
         mult = mult.times(buyableEffect("S", 12).AntiparticleEffect)
         return mult
     },
