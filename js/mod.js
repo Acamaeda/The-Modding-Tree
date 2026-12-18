@@ -12,8 +12,8 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "1.1",
-	name: "Too Much Upgrades",
+	num: "2.0",
+	name: "Quantum Mechanics?!",
 }
 
 let changelog = `<h1>Changelog:</h1>
@@ -50,8 +50,9 @@ let changelog = `<h1>Changelog:</h1>
 <div style="width: 100%">- Endgame: 2 total Gravitrons.</div>
 	`
 // comment here (from 1.0)
+// comment here (from 2.0)
 
-let winText = `Congrats! To be honest, this is very barebones, so stay tuned for more!`
+let winText = `Congrats! This is a short game so for now:`
 
 // If you add new functions anywhere inside of a layer, and those functions have an effect when called, add them here.
 // (The ones here are examples, all official functions are already taken care of)
