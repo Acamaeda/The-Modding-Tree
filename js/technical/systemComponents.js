@@ -118,7 +118,7 @@ var systemComponents = {
 		<br>
 		<span v-if="canGenPoints()"  class="overlayThing">({{tmp.other.oompsMag != 0 ? format(tmp.other.oomps) + " OOM" + (tmp.other.oompsMag < 0 ? "^OOM" : tmp.other.oompsMag > 1 ? "^" + tmp.other.oompsMag : "") + "s" : formatSmall(getPointGen())}}/sec)</span>
 		<div v-for="thing in tmp.displayThings" class="overlayThing"><span v-if="thing" v-html="thing"></span></div>
-		<span v-if="player.grv.total.gte(1)" class="overlayThing">Reach 2 Gravitrons to beat the game!</span>
+		<div class="overlayThing">Reach 2 Gravitrons to beat the game!</div>
 	</div>
 	`
     },

@@ -32,19 +32,8 @@ addLayer("grv", {
   },
   milestones: {
     0: {
-      requirementDescription() {
-        const text = "It holds gravity together... What are you doing?!"
-        const textArr = text.split('')
-        for (let i = textArr.length - 1; i > 0; i--) {
-          let j = Math.floor(Math.random() * (i + 1));
-          [textArr[i], textArr[j]] = [textArr[j], textArr[i]];
-        }
-        return textArr.join('') + " 1 total Gravitron."
-      },
-      effectDescription() {
-        const entries = ["A nice x4 PL, x3 Strings and x1.25 Antiparticles to start off.", "This will be your nightmare.", "What have you done to this world?", "The end is coming."]
-        return entries[Math.floor(Math.random() * entries.length)]
-      },
+      requirementDescription: "It holds gravity together... What are you doing?! 1 total Gravitron.",
+      effectDescription: "A nice x4 PL, x3 Strings and x1.25 Antiparticles to start off.",
       done() {
         return player.grv.total.gte(1)
       }
