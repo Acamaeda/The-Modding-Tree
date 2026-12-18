@@ -315,6 +315,7 @@ addLayer("S", {
         },
     },
     doReset(resettingLayer) {
+        if (layers[resettingLayer].row <= this.row) return
         let keep = []
         let keptUpgs = []
         if (hasMilestone("anp", 2)) {
