@@ -44,6 +44,10 @@ let changelog = `<h1>Changelog:</h1>
 		<div style="width: 100%"><h3>v1.1 - How much upgrades do you need?!</h3></div>
 		<div style="width: 100%">- Added lots of upgrades, challenges and a buyable.</div>
 		<div style="width: 100%">- Endgame: 1e15 Planck Lengths and 7500 total Antiparticles.</div>
+<br>
+<div style="width: 100%"><h3>v2.0 - Quantum Mechanics?!</h3></div>
+<div style="width: 100%">- Added Gravitrons and a milestone.</div>
+<div style="width: 100%">- Endgame: 2 total Gravitrons.</div>
 	`
 // comment here (from 1.0)
 
@@ -101,7 +105,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.points.gte(new Decimal("1e15")) && player.anp.total.gte(7500)
+	return player.grv.total.gte(2)
 }
 
 
