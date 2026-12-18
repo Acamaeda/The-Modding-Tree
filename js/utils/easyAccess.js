@@ -1,3 +1,13 @@
+function reset(layer, resetting, keep = []) {
+	let active = player[layer].activeChallenge
+    if (active && inChallenge(layer, active)) {
+		if (layers[resetting].row > layers[layer].row) {
+			player[layer].activeChallenge = null
+			layers[layer].challenges[active]?.onExit?.()
+		} else player[layer].points = player[layer].points.add(getResetGain(layer))
+	}
+	layerDataReset(layer, keep)
+}
 function hasUpgrade(layer, id) {
 	return ((player[layer].upgrades.includes(toNumber(id)) || player[layer].upgrades.includes(id.toString())) && !tmp[layer].deactivated)
 }
