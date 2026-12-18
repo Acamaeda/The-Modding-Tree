@@ -317,7 +317,7 @@ addLayer("S", {
     doReset(resettingLayer) {
         if (layers[resettingLayer].row <= this.row) return
         
-        let keep = []
+        let keep = ["challenges"]
         let keptUpgs = []
         if (hasMilestone("anp", 2)) {
             keptUpgs = player[this.layer].upgrades.filter(id => Math.floor(id / 10) === 1)
