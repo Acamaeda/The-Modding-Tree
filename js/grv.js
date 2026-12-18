@@ -5,7 +5,8 @@ addLayer("grv", {
   position: 1,
   startData() { return {
     unlocked: false,
-    points: new Decimal(0)
+    points: new Decimal(0),
+    total: new Decimal(0)
   }},
   baseResource: "Antiparticles",
   baseAmount() { return player.anp.points },
@@ -27,6 +28,23 @@ addLayer("grv", {
       <i>But you see it. That particle.</i><br>
       You decide to utilize the power of the particle. However it says it cannot be utilized more than <i>once</i> per Gravitron.
       <strong>Unless if <i>you can find a way to siphon multiple at once?</i></strong>`
+    }
+  },
+  milestones: {
+    0: {
+      requirementDescription() {
+        const text = "It holds gravity together... What are you doing?!"
+        const textArr = text.split('')
+        for (let i = textArr.length - 1; i > 0; i--) {
+          let j = Math.floor(Math.random() * (i + 1));
+          [textArr[i], textArr[j]] = [textArr[j], textArr[i]];
+        }
+        return textArr.join('') + " 1 total Gravitron."
+      },
+      effectDescription: "A nice x4 PL, x3 Strings and x1.25 Antiparticles to start off.",
+      done() {
+        return player.grv.total.gte(1)
+      }
     }
   }
 })
