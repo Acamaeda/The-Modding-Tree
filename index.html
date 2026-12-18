@@ -40,47 +40,52 @@
 		if (window.location.search.includes('debug') || window.location.hash.includes('debug')) {
 			const initEruda = () => {
 				if (typeof eruda !== "undefined") {
-					eruda.init()
+					eruda.init();
 					eruda.add({
 						name: "The Modding Tree - Debugging",
 						init($el) {
-							this._$el = $el
-								$el.html(
-									`
-							<div style = "padding: 15px; display: flex; flex-direction: column; gap: 10px">
-							    <button id="UnlockAntiparticles" style="padding: 8px">Unlock Antiparticles!</button>
-								<button id="UnlockGravitrons" style="padding: 8px">Unlock Gravitrons!</button>
-								<button id="MaxOutUpgrades" style="padding: 8px">Max out upgrades!</button>
-							</div>
-							`)
-					    $el.find('#UnlockAntiparticles').on('click', () => player.anp.unlocked = true)
-					    $el.find('#UnlockGravitrons').on('click', () => player.grv.unlocked = true)
-					    $el.find('#MaxOutUpgrades').on('click', () => {
-							for (let layer in layers) {
-								if (layers[layer].upgrades) {
-									for (let id in layers[layer].upgrades) {
-										if (!isNaN(id) && !hasUpgrade(layer, id)) {
-											player[layer].upgrades.push(Number(id))
+							this._$el = $el;
+							$el.html(`
+								<div style="padding: 15px; display: flex; flex-direction: column; gap: 10px">
+									<button id="UnlockAntiparticles" style="padding: 8px">Unlock Antiparticles!</button>
+									<button id="UnlockGravitrons" style="padding: 8px">Unlock Gravitrons!</button>
+									<button id="MaxOutUpgrades" style="padding: 8px">Max out upgrades!</button>
+								</div>
+							`);
+							$el.find('#UnlockAntiparticles').on('click', () => player.anp.unlocked = true);
+							$el.find('#UnlockGravitrons').on('click', () => player.grv.unlocked = true);
+							$el.find('#MaxOutUpgrades').on('click', () => {
+								for (let layer in layers) {
+									if (layers[layer].upgrades) {
+										for (let id in layers[layer].upgrades) {
+											if (!isNaN(id) && !hasUpgrade(layer, id)) {
+												player[layer].upgrades.push(Number(id));
+											}
 										}
 									}
 								}
-							}
+							});
 						},
-						show() { this._$el.show() },
-						hide() { this._$el.hide() },
-						destroy() { this._$el.remove() }
-					})
-					} else {
-					    alert("Eruda was not initialized!")
-					    throw new TypeError("Eruda did not initialize.")
-				    }
+						show() {
+							this._$el.show();
+						},
+						hide() {
+							this._$el.hide();
+						},
+						destroy() {
+							this._$el.remove();
+						}
+					});
+				} else {
+					alert("Eruda was not initialized!");
+					throw new TypeError("Eruda did not initialize.");
 				}
-			}
+			};
 
 			if (document.readyState === "loading") {
-				document.addEventListener("DOMContentLoaded", initEruda, { once: true })
+				document.addEventListener("DOMContentLoaded", initEruda, { once: true });
 			} else {
-				initEruda()
+				initEruda();
 			}
 		}
 	</script>
