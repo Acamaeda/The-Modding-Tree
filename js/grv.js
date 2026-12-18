@@ -41,7 +41,10 @@ addLayer("grv", {
         }
         return textArr.join('') + " 1 total Gravitron."
       },
-      effectDescription: "A nice x4 PL, x3 Strings and x1.25 Antiparticles to start off.",
+      effectDescription() {
+        const entries = ["A nice x4 PL, x3 Strings and x1.25 Antiparticles to start off.", "This will be your nightmare.", "What have you done to this world?", "The end is coming."]
+        return entries[Math.floor(Math.random() * entries.length)]
+      },
       done() {
         return player.grv.total.gte(1)
       }
