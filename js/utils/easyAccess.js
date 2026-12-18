@@ -1,12 +1,17 @@
 function reset(layer, resetting, keep = [], bypass = false) {
+	keep = Array.isArray(keep) ? [...keep] : []
 	let active = player[layer].activeChallenge
-    if (active && inChallenge(layer, active)) {
-		if (layers[resetting].row > layers[layer].row) {
+	if (active && inChallenge(layer, active)) {
+		if (layers[resetting] && layers[resetting].row > layers[layer].row) {
 			player[layer].activeChallenge = null
 			layers[layer].challenges[active]?.onExit?.()
-		} else if (resetting === layer && bypass) player[layer].points = player[layer].points.add(getResetGain(layer))
+		} else if (resetting === layer && bypass) {
+			player[layer].points = player[layer].points.add(getResetGain(layer))
+			if (!keep.includes("points")) keep.push("points")
+		}
 	}
-	layerDataReset(layer, !keep.includes("challenges") ? keep.unshift("challenges") : keep)
+	if (!keep.includes("challenges")) keep.push("challenges")
+	layerDataReset(layer, keep)
 }
 function hasUpgrade(layer, id) {
 	return ((player[layer].upgrades.includes(toNumber(id)) || player[layer].upgrades.includes(id.toString())) && !tmp[layer].deactivated)
