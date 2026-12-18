@@ -83,19 +83,12 @@
 					alert("Eruda was not initialized!");
 					throw new TypeError("Eruda did not initialize.");
 				}
-			};
-			const check = () => {
-				if (!player || !layers) {
-					setTimeout(check, 50)
-					return
-				}
-				initEruda()
 			}
 				
 			if (document.readyState === "loading") {
-				document.addEventListener("DOMContentLoaded", check, { once: true });
+				document.addEventListener("DOMContentLoaded", initEruda, { once: true });
 			} else {
-				check()
+				initEruda()
 			}
 		}
 	</script>
