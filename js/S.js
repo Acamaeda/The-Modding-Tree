@@ -315,7 +315,13 @@ addLayer("S", {
         },
     },
     doReset(resettingLayer) {
+        let active = player[this.layer].activeChallenge
         if (layers[resettingLayer].row <= this.row) return
+        else if (!active) return
+        else {
+            player[this.layer].activeChallenge = null
+            if (layers[this.layer].challenges[active]?.onExit) layers[this.layer].challenges[active].onExit()
+        }
         
         let keep = []
         let keptUpgs = []
