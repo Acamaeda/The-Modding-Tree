@@ -196,12 +196,12 @@ addLayer("S", {
     upgrades: {
         11: {
             title: "Double up!",
-            description: "Double PL gain.",
+            description: `Double PL gain. ${hasMilestone("grv", 2) ? "[MASTERED! x5 effect.]" : ""}`,
             cost: new Decimal(1)
         },
         12: {
             title: "One and a half up...?",
-            description: "Multiplies PL gain by 1.5",
+            description: `Multiplies PL gain by 1.5. ${hasMilestone("grv", 2) ? "[MASTERED! x5 effect.]" : ""}`
             cost: new Decimal(2)
         },
         13: {
