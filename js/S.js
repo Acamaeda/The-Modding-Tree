@@ -321,7 +321,7 @@ addLayer("S", {
         if (hasMilestone("anp", 2)) {
             keptUpgs = player[this.layer].upgrades.filter(id => Math.floor(id / 10) === 1)
         }
-        reset(this.layer, resettingLayer, keep)
+        layerDataReset(this.layer, keep)
         player[this.layer].upgrades = keptUpgs
     }
 })
