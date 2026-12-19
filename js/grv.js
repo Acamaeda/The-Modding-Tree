@@ -65,7 +65,7 @@ addLayer("grv", {
     },
     3: {
       requirementDescription() {
-        let text = ["Mirror", "Quantum", "Never", "Insanity", "10 total Gravitrons", "How"]
+        let text = ["Mirror", "Quantum", "Never", "Insanity", `${Math.floor(Math.random() * 10)} total Gravitrons`, "How"]
         return text[Math.floor(Math.random() * text.length)]
       },
       effectDescription: "<i>Exponents already?!</i> Raise PL to the power of 1.001.",
