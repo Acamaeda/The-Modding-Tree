@@ -16,7 +16,7 @@ addLayer("grv", {
   type: "static",
   exponent: 0.66,
   layerShown() {
-    return hasMilestone("anp", 4)
+    return hasMilestone("anp", 4) || player[this.layer].unlocked
   },
   requires: new Decimal(25000),
   gainMult() {
