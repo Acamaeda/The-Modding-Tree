@@ -129,7 +129,7 @@ function canReset(layer)
 function rowReset(row, layer) {
 	for (lr in ROW_LAYERS[row]){
 		if(layers[lr].doReset) {
-			let active = player[lr].activChallenge
+			let active = player[lr].activeChallenge
 			let keep = lr === layer && layers[lr].challenges?.[active]?.keepOnReset
 			if (!isNaN(row) && !keep) Vue.set(player[lr], "activeChallenge", null)
 			run(layers[lr].doReset, layers[lr], layer)
