@@ -6,6 +6,7 @@ addLayer("S", {
     startData() { return {
         unlocked: true,
         points: new Decimal(0),
+        total: new Decimal(0),
     }},
     color: "#e6dcdc",
     requires: new Decimal(10),
