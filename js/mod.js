@@ -111,7 +111,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.grv.total.gte(2)
+	return player.grv.total.gte(25)
 }
 
 
