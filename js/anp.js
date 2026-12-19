@@ -149,8 +149,8 @@ addLayer("anp", {
             },
             effect() {
                 let effect = player.anp.antiprotonSpent.add(1).pow(0.5)
-                if (hasUpgrade("anp", 11)) effect = effect.mult(1.25)
-                if (hasMilestone("grv", 1)) effect = effect.mult(1.66)
+                if (hasUpgrade("anp", 11)) effect = effect.times(1.25)
+                if (hasMilestone("grv", 1)) effect = effect.times(1.66)
                 return effect
             }
         },
@@ -175,8 +175,8 @@ addLayer("anp", {
             },
             effect() {
                 let effect = player.anp.antineutronSpent.pow(1.25).max(1)
-                if (hasUpgrade("anp", 13)) effect = effect.mult(1.5)
-                if (hasMilestone("grv", 1)) effect = effect.mult(1.66)
+                if (hasUpgrade("anp", 13)) effect = effect.times(1.5)
+                if (hasMilestone("grv", 1)) effect = effect.times(1.66)
                 return effect
             }
         },
@@ -201,8 +201,8 @@ addLayer("anp", {
             },
             effect() {
                 let effect = player.anp.antielectronSpent.max(1).log10().max(1)
-                if (hasUpgrade("anp", 14)) effect = effect.mult(1.75)
-                if (hasMilestone("grv", 1)) effect = effect.mult(1.66)
+                if (hasUpgrade("anp", 14)) effect = effect.times(1.75)
+                if (hasMilestone("grv", 1)) effect = effect.times(1.66)
                 return effect
             }
         }
