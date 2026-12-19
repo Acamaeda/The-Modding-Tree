@@ -1,8 +1,9 @@
 addLayer("grv", {
   name: "Gravitrons",
   resource: "Gravitrons",
-  row: 1,
-  position: 1,
+  row: 2,
+  displayRow: 1,
+  position: 2,
   startData() { return {
     unlocked: false,
     points: new Decimal(0),
