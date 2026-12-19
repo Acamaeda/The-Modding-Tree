@@ -112,6 +112,7 @@ addLayer("S", {
     },
     challenges: {
         11: {
+            keepOnReset: true,
             name: "Annihilation",
             challengeDescription: "Square root PL.",
             goalDescription: "Gather 10 thousand PL and 250 Strings.",
