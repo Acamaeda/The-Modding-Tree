@@ -73,5 +73,5 @@ addLayer("grv", {
         return player.grv.total.gte(10)
       }
     }
-  
+  }
 })
