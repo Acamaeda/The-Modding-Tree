@@ -48,6 +48,10 @@ let changelog = `<h1>Changelog:</h1>
 <div style="width: 100%"><h3>v2.0 - Quantum Mechanics?!</h3></div>
 <div style="width: 100%">- Added Gravitrons and a milestone.</div>
 <div style="width: 100%">- Endgame: 2 total Gravitrons.</div>
+<br>
+<div style="width: 100%"><h3>v2.1 - What?</h3></div>
+<div style="width: 100%">- Added more Graviton milestones.</div>
+<div style="width: 100%">- Endgame: 25 Gravitrons.</div>
 	`
 // comment here (from 1.0)
 // comment here (from 2.0)
@@ -75,8 +79,8 @@ function getPointGen() {
 	let gain = new Decimal(1)
 	// Strings
 	if (hasUpgrade("anp", 12)) gain = gain.add(2)
-	if (hasUpgrade("S", 11)) gain = gain.times(2)
-	if (hasUpgrade("S", 12)) gain = gain.times(1.5)
+	if (hasUpgrade("S", 11)) gain = gain.times(hasMilestone("grv", 2) ? 10 : 2)
+	if (hasUpgrade("S", 12)) gain = gain.times(hasMilestone("grv", 2) ? 1.5 * 5 : 1.5)
 	if (hasUpgrade("S", 13)) gain = gain.times(3)
 	if (hasUpgrade("S", 15)) gain = gain.times(upgradeEffect("S", 15))
 	if (hasUpgrade("S", 21)) gain = gain.times(2)
@@ -91,6 +95,7 @@ function getPointGen() {
 	if (hasUpgrade("anp", 14)) gain = gain.times(4.5)
 	// Gravitrons
 	if (hasMilestone("grv", 0)) gain = gain.times(4)
+	if (hasMilestone("grv", 3)) gain = Decimal.pow(gain, 1.001)
 	// String Challenges
 	if (inChallenge("S", 11)) gain = gain.sqrt()
 	return gain
