@@ -10,6 +10,8 @@ addLayer("grv", {
   }},
   baseResource: "Antiparticles",
   baseAmount() { return player.anp.points },
+  canBuyMax: false,
+  resetsNothing: false,
   type: "static",
   exponent: 0.66,
   layerShown() {
@@ -45,6 +47,30 @@ addLayer("grv", {
       done() {
         return player.grv.total.gte(1)
       }
+    },
+    1: {
+      requirementDescription: "3 total Gravitrons.",
+      effectDescription: "x1.66 Antiproton, Antineutron and Antielectron effects.",
+      done() {
+        return player.grv.total.gte(3)
+      }
+    },
+    2: {
+      requirementDescription: "5 total Gravitrons.",
+      effectDescription: "Master the first two upgrades of String, <i>multiplying their effects by 5.</i>",
+      done() {
+        return player.grv.total.gte(5)
+      }
+    },
+    3: {
+      requirementDescription() {
+        let text = ["Mirror", "Quantum", "Never", "Insanity", "10 total Gravitrons", "How"]
+        return text[Math.floor(Math.random() * text.length)]
+      },
+      effectDescription: "<i>Exponents already?!</i> Raise PL to the power of 1.001.",
+      done() {
+        return player.grv.total.gte(10)
+      }
     }
-  }
+  
 })
