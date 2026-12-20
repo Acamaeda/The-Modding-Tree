@@ -10,6 +10,7 @@ addLayer("ach", {
       done() {
         return player.S.total.gte(1)
       },
+    },
       12: {
         name: "Upgraded",
         tooltip: "Get String Upgrade 15.",
