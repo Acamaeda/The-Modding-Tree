@@ -35,6 +35,70 @@
 	<script src="js/utils/save.js"></script>
 	<script src="js/utils/themes.js"></script>
 
+	<script>const debugMode =
+  new URLSearchParams(window.location.search).has("debug") ||
+  window.location.hash === "#debug"</script>
+	<script v-if="debugMode" src="https://cdn.jsdelivr.net/npm/eruda"></script>
+	<script>
+		if (debugMode) {
+			const initEruda = () => {
+				if (typeof eruda !== "undefined") {
+					eruda.init();
+					eruda.add({
+						name: "The Modding Tree - Debugging",
+						init($el) {
+							this._$el = $el;
+							$el.html(`
+								<div style="padding: 15px; display: flex; flex-direction: column; gap: 10px">
+									<button id="UnlockAntiparticles" style="padding: 8px">Unlock Antiparticles!</button>
+									<button id="UnlockGravitrons" style="padding: 8px">Unlock Gravitrons!</button>
+									<button id="MaxOutUpgrades" style="padding: 8px">Max out upgrades!</button>
+								</div>
+							`);
+							$el.find('#UnlockAntiparticles').on('click', () => {
+								player.anp.unlocked = true
+								player.S.points = new Decimal(50000)
+							});
+							$el.find('#UnlockGravitrons').on('click', () => {
+								player.grv.unlocked = true
+								player.anp.milestones = [...new Set([...player.anp.milestones, 0, 1, 2, 3, 4])]
+								player.anp.points = new Decimal(32500)
+							});
+							$el.find('#MaxOutUpgrades').on('click', () => {
+								for (let layer in layers) {
+									if (layers[layer].upgrades) {
+										for (let id in layers[layer].upgrades) {
+											if (!isNaN(id) && !tmp[layer].deactivated && !hasUpgrade(layer, id)) {
+												player[layer].upgrades.push(Number(id));
+											}
+										}
+									}
+								}
+							});
+						},
+						show() {
+							this._$el.show();
+						},
+						hide() {
+							this._$el.hide();
+						},
+						destroy() {
+							this._$el.remove();
+						}
+					});
+				} else {
+					alert("Eruda was not initialized!");
+					throw new TypeError("Eruda did not initialize.");
+				}
+			}
+				
+			if (document.readyState === "loading") {
+				document.addEventListener("DOMContentLoaded", initEruda, { once: true });
+			} else {
+				initEruda()
+			}
+		}
+	</script>
 </head>
 
 

@@ -129,7 +129,9 @@ function canReset(layer)
 function rowReset(row, layer) {
 	for (lr in ROW_LAYERS[row]){
 		if(layers[lr].doReset) {
-			if (!isNaN(row)) Vue.set(player[lr], "activeChallenge", null) // Exit challenges on any row reset on an equal or higher row
+			let active = player[lr].activeChallenge
+			let keep = lr === layer && layers[lr].challenges?.[active]?.keepOnReset
+			if (!isNaN(row) && !keep) Vue.set(player[lr], "activeChallenge", null)
 			run(layers[lr].doReset, layers[lr], layer)
 		}
 		else
@@ -213,7 +215,9 @@ function doReset(layer, force=false) {
 
 
 	for (layerResetting in layers) {
-		if (row >= layers[layerResetting].row && (!force || layerResetting != layer)) completeChallenge(layerResetting)
+		let active = player[layerResetting].activeChallenge
+		let keep = layerResetting === layer && layers[layerResetting].challenges?.[active]?.keepOnReset && !canCompleteChallenge(layerResetting, active)
+		if (row >= layers[layerResetting].row && (!force || layerResetting != layer) && !keep) completeChallenge(layerResetting)
 	}
 
 	player.points = (row == 0 ? decimalZero : getStartPoints())
@@ -343,7 +347,13 @@ function gameLoop(diff) {
 			diff = limit
 	}
 	addTime(diff)
-	player.points = player.points.add(tmp.pointGen.times(diff)).max(0)
+	let pointGain = tmp.pointGen.times(diff)
+	let nextPoints = player.points.add(pointGain)
+	if (pointGain.gt(0) && nextPoints.eq(player.points)) {
+		let precisionFloor = player.points.times("1e-12")
+		nextPoints = player.points.add(precisionFloor)
+	}
+	player.points = nextPoints.max(0)
 
 	for (let x = 0; x <= maxRow; x++){
 		for (item in TREE_LAYERS[x]) {
