@@ -8,8 +8,8 @@ addLayer("ach", {
       name: "Your first step to greatness",
       tooltip: "Get your first Strings.",
       done() {
-        return player.s.total.gte(1)
+        return player.S.total.gte(1)
       }
     }
   }
-}
+})
