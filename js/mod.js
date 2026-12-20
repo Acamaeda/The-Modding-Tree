@@ -98,6 +98,8 @@ function getPointGen() {
 	if (hasMilestone("grv", 3)) gain = Decimal.pow(gain, 1.001)
 	// String Challenges
 	if (inChallenge("S", 11)) gain = gain.sqrt()
+	// Achievements
+	if (hasAchievement("Ach", 14)) gain = gain.times(1.225)
 	return gain
 }
 
