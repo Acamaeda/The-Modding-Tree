@@ -99,7 +99,7 @@ function getPointGen() {
 	// String Challenges
 	if (inChallenge("S", 11)) gain = gain.sqrt()
 	// Achievements
-	if (hasAchievement("Ach", 14)) gain = gain.times(1.225)
+	if (hasAchievement("ach", 14)) gain = gain.times(1.225)
 	return gain
 }
 
